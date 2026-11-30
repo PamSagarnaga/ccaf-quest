@@ -1,0 +1,69 @@
+[
+  {
+    "t": "6.1", "k": "single", "diff": 2,
+    "stem": "A procurement operations director opens an engagement: 'We want an assistant that reads our supplier contracts. My team loses days to it every month.' The budget holder will fund only a proposal built on measured figures and an agreed pass mark, and nothing is built until it is funded. What should the architect do first?",
+    "n": 1,
+    "o": [
+      ["Measure the hours lost, learn the cost of a misread contract, check what contract data exists and who owns it, and agree a pass mark.", "Correct. Discovery produces a measured baseline, the consequence of error, the data facts and a pass mark before anything is proposed or built."],
+      ["Build a demonstration on a few sample contracts so that the director and the budget holder can see what the assistant will do.", "A demo on clean samples becomes the requirement. Nothing in it is measured, and the budget holder funds only measured proposals."],
+      ["Quote a fixed price and delivery date from the director's description, so that the budget holder has a figure to approve quickly.", "That prices work nobody has scoped. The baseline and the cost of a wrong reading are still unknown, so the price is a guess."],
+      ["Run a survey and several workshops across the procurement team to collect everything that people would like the assistant to do.", "Consultation without structure produces wishes. It gives no baseline, no consequence of error and no owner for the requirements."]
+    ]
+  },
+  {
+    "t": "6.1", "k": "single", "diff": 3,
+    "stem": "An airline's customer-service director says the success criterion for a compensation-claim drafting assistant is that 'claim replies should get better'. Which rewrite is decision-grade?",
+    "n": 1,
+    "o": [
+      ["The correct compensation amount appears in at least 98% of a held-out set of 500 past claims, serious errors stay below 0.5%, and p95 response is under 8 seconds.", "Correct. It names a metric, a threshold, a held-out population, a severity split and a latency bound, so it can be passed or failed."],
+      ["Replies should be accurate, fast and friendly in tone, and the claims leadership team will review a selection of them every quarter.", "These are directions with no metric, threshold or population. Nobody could show that the criterion has been met."],
+      ["Customer satisfaction should improve noticeably after the launch, compared with the assistant that the airline's main competitor currently offers.", "It names a direction and a comparison that nobody has measured, and it has no threshold, population or owner."],
+      ["Average handling time for each claim should fall by about a third within the first year, as measured across the claims team.", "This measures speed only. It sets no quality floor, no serious-error limit and no held-out set, so faster wrong replies would pass."]
+    ]
+  },
+  {
+    "t": "6.2", "k": "single", "diff": 3,
+    "stem": "A logistics operations director decides that a route-exception assistant will ship without its confidence-banding and human-review step, because the review queue needs headcount she lacks. Evaluation shows that most errors fall in the band that step would catch, and each error costs more in re-delivery than the headcount saved. She has not seen the results, and company policy requires a risk owner to see evidence before accepting a risk. What should the architect do?",
+    "n": 1,
+    "o": [
+      ["Show her the measured error rates and cost comparison with a recommendation, let her decide, and record the decision and what would reopen it.", "Correct. The owner decides with all the facts. The architect measures, explains the trade-off, recommends and records the revisit condition."],
+      ["Ship without the step as instructed and say nothing, since staffing is her decision and the architect should respect it.", "She would decide without the one measurement that lets her accept the consequence knowingly, and policy requires that she sees it."],
+      ["Build the review step into the release anyway and ship it quietly, since the evidence shows that the step is clearly needed.", "That removes the owner's ability to accept a consequence that is legitimately hers, and it costs trust when it is discovered."],
+      ["Take the evaluation results to her manager at once, so that the decision can be reversed by someone with more authority.", "Escalating before the trade-off has been put to the owner is obstruction. Staffing decisions are hers, and the evidence may still persuade her."]
+    ]
+  },
+  {
+    "t": "6.2", "k": "multi", "diff": 2,
+    "stem": "An architect presents a recommendation to an insurer's head of claims, who is both owner and sponsor, for a claims-letter assistant. Which TWO elements belong in a complete communication of the decision?",
+    "n": 2,
+    "o": [
+      ["The options genuinely considered, including the one the audience expected, scored against stated criteria with measured evidence.", "Correct. Showing the options, criteria and evidence lets the audience evaluate the decision instead of merely accepting it."],
+      ["A clear recommendation, together with the measurement or event that would change it later.", "Correct. A recommendation is the architect's responsibility, and the revisit condition lets the decision be reopened without re-arguing it."],
+      ["A live demonstration of five correct letters, so that the audience can see how well the assistant performs on typical claims.", "A demo samples the best end of the range. Five correct outputs suggest a certainty that does not exist."],
+      ["A single accuracy figure for the assistant, stated with confidence and without the population that it was measured on.", "A point estimate with no interval or population is a promise that no measurement supports."],
+      ["A neutral summary of the options that leaves the choice entirely to the head of claims without stating any preference.", "Declining to recommend is a failure of responsibility, not a neutral position. The architect owns the advice."]
+    ]
+  },
+  {
+    "t": "6.3", "k": "single", "diff": 3,
+    "stem": "An insurer's sponsor wants a flat maximum response time in the schedule for a correspondence-drafting assistant, for every draft with no exceptions. Measurement shows the pipeline holds that time for routine cases but overruns it for multi-policy customers, a small, permanent share of the queue. Staff wait at the screen. What should the architect commit to?",
+    "n": 1,
+    "o": [
+      ["A p95 that the full pipeline is measured to meet across the whole queue, with the multi-policy segment's own stated target, window and breach behaviour.", "Correct. It rests on the measured envelope, covers everyone, and states the segment openly with its own plan instead of hiding it."],
+      ["The flat maximum, met by dropping the verification step on multi-policy cases so that those drafts also arrive within the window.", "Deleting a control meets the time target while the error rate changes without being measured. The promise kept is not the one made."],
+      ["The flat maximum for routine cases only, with multi-policy customers left out of the schedule without any mention in the document.", "Hidden narrowing leaves the excluded cases with no threshold, review path or owner. The exclusion has to be visible."],
+      ["The flat maximum for every case, relying on streaming so that the draft starts to appear on the screen at once for staff.", "Streaming improves how responsive the screen feels but leaves the total completion time unchanged, so the measured commitment is still missed."]
+    ]
+  },
+  {
+    "t": "6.3", "k": "single", "diff": 2,
+    "stem": "Pharmacists tell the project team that their price-and-order assistant 'gets things wrong sometimes'. The team wants a feedback channel that improves quality over time. Which design is best?",
+    "n": 1,
+    "o": [
+      ["A report form that captures the trace or reproducible input, with a visible triage outcome, and confirmed failures added to the regression set.", "Correct. Feedback has to produce evidence and a disposition, and confirmed failures feed the regression set that protects the fix."],
+      ["Edit the prompt each time a pharmacist reports a wrong answer, so that every reported case is fixed as quickly as possible.", "Each edit fixes the reported case and may change others that nobody mentioned. Anecdotes straight into prompts degrade the system."],
+      ["Ask pharmacists to raise problems at the weekly team meeting, and record the comments in the minutes for the next review.", "A comment with no trace or input cannot be investigated, and the minutes give no visible outcome for the people who reported."],
+      ["Collect thumbs-up and thumbs-down ratings and report their monthly average to the sponsor as the measure of quality.", "A rating average shows a direction without evidence of which answers were wrong or why, so no failure can be investigated."]
+    ]
+  }
+]

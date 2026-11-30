@@ -1,0 +1,138 @@
+[
+  {
+    "id": "c0a70000-0000-4000-8000-000006004001",
+    "task_code": "6.4",
+    "domain": 6,
+    "stem": "A hardware manufacturer's platform team inherited a support-answer assistant nine weeks ago. One product line's documents were replaced and the retrieval configuration needs adjusting, but the team has sent the change back to the original architects because it cannot tell what a change would do. It has no way to check afterwards whether answers got worse. It holds a component diagram, an interface reference and a restart runbook. What should be supplied?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "A more detailed component diagram that shows every retrieval parameter, together with notes on how each one was tuned.",
+        "rationale": "More of an artefact the team already has improves a capability it holds. The missing capability is detecting that a change broke something.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "A recorded walkthrough in which the original architects adjust the retrieval configuration for a different product line.",
+        "rationale": "A recording helps only while the system still resembles it, and it never shows whether a change made answers worse.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "A list of the designs that were considered but not built, with the reasons why each of them was set aside.",
+        "rationale": "That history records what the team did not do, but it gives the inheriting team no way to measure the effect of a change.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "The evaluation baseline: the suite, its datasets, the numbers at handover, and instructions to re-run it and compare the results.",
+        "rationale": "Correct. The team cannot tell whether a change made things worse. The baseline answers that second question of a handover pack.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000006004002",
+    "task_code": "6.4",
+    "domain": 6,
+    "stem": "A hospital group's engineers inherited a policy assistant with a full component diagram but no record of why choices were made. They keep re-arguing why it answers only from approved documents. What should be added, and how should it be kept?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "A week-by-week narrative of the project so that engineers can follow how the original team reached each of its decisions.",
+        "rationale": "A narrative of the past does not change what a competent stranger would do. Judgement and evidence are what need to be handed over.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "A longer list of known limitations on the team wiki, updated after each incident by whoever happens to be on call.",
+        "rationale": "Limitations describe the system's weaknesses but not the options weighed or the conditions under which a choice should be revisited.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "A richer component diagram that names the engineer who built each part so that questions can be put to the right person.",
+        "rationale": "A diagram shows what exists, not why. The original builders will leave, so the reasoning has to be written down.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Decision records with context, options, criteria, consequences accepted and a revisit condition, kept append-only with superseded entries marked, not deleted.",
+        "rationale": "Correct. Records preserve the reasoning and evidence, and keeping them append-only stops a settled question from looking open.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000006005001",
+    "task_code": "6.5",
+    "domain": 6,
+    "stem": "A distributor's pricing-support assistant has run quietly for five months. The sponsor wants it extended to a second product line. Nobody has re-run the evaluation baseline since handover, the corpus has been refreshed twice, and the model version used for the baseline is now deprecated. What should the architect do?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Proceed with the extension now, since five months without complaints show that the assistant is healthy and stable in production.",
+        "rationale": "Complaints are the latest and most expensive signal. Two corpus refreshes and an unrerun baseline mean that nothing proves current quality.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Extend the assistant by editing its prompt for the second product line, and watch user feedback to see whether anything breaks.",
+        "rationale": "Prompt edits with no regression suite fix one case and silently change others, and feedback arrives only after users are affected.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Hand the deprecation notice to the vendor-relationship owner, since the retirement date and the replacement are commercial matters.",
+        "rationale": "Re-validating the system against its baseline on a new version is an architectural obligation that cannot be passed on.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Re-run the baseline on the refreshed corpus, test and re-benchmark the replacement model before the retirement date, and gate the extension on the results.",
+        "rationale": "Correct. A quiet system with changed inputs is not proven healthy. Deprecation is a scheduled re-validation, and iteration must be evidence-gated.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000006005002",
+    "task_code": "6.5",
+    "domain": 6,
+    "stem": "An energy supplier's bill-question assistant is nearly built. Early production logs show that most users are business customers, but discovery described household users and set the success criteria and error costs accordingly. What should the architect do?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Carry on building to the existing plan, since the design, the schedule and the success criteria were all approved by the sponsor.",
+        "rationale": "Continuing against an assumption already known to be false meets the date but does not achieve the outcome.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Return to discovery to re-establish the users, the consequence of error and the criteria, then re-enter design with the corrected assumptions.",
+        "rationale": "Correct. Phases can go backwards. Production evidence that contradicts a discovery assumption is cheapest to act on early.",
+        "is_correct": true
+      },
+      {
+        "label": "C",
+        "body": "Record business customers as a possible later scope item, and launch as planned so that the delivery date is not missed.",
+        "rationale": "That reframes a contradiction of the core assumption as future scope, leaving the launch to rest on criteria that fit the wrong users.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Add business-bill examples to the prompt and launch on schedule, then tune the answers in response to feedback after launch.",
+        "rationale": "Prompt tuning does not revisit the consequence of error or the success criteria, which were set for different users.",
+        "is_correct": false
+      }
+    ]
+  }
+]
