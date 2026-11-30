@@ -1,0 +1,286 @@
+[
+  {
+    "id": "c0a70000-0000-4000-8000-000003005001",
+    "task_code": "3.5",
+    "domain": 3,
+    "stem": "A support knowledge base of 40k articles serves a RAG assistant. After a bulk content migration, answers cite outdated procedures with full confidence. Latency and model version are unchanged. What should the team do first?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Inspect the chunks that retrieval returns for failing queries, and check that the migration re-embedded and re-indexed the new content.",
+        "rationale": "Correct. Confident wrong answers after a refresh point at the retrieval and indexing stage serving stale chunks. Check it before changing anything else.",
+        "is_correct": true
+      },
+      {
+        "label": "B",
+        "body": "Tune the chunk size and the overlap across the whole index, then watch whether the number of quality complaints starts to fall.",
+        "rationale": "Tuning without measuring where retrieval fails is guesswork, and chunk size does not touch a missed re-index.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Raise the number of chunks retrieved for each query so that the correct, updated article is more likely to be among the results.",
+        "rationale": "More chunks from a stale index means more outdated content in the context, so the failure grows instead of being resolved.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Upgrade to a more capable model so that the assistant reads the retrieved articles more carefully and notices which ones are outdated.",
+        "rationale": "The model generates faithfully from what retrieval hands it. A stronger model still gives stale answers from stale chunks.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000003005002",
+    "task_code": "3.5",
+    "domain": 3,
+    "stem": "A hospital group's assistant answers from safety procedures and an equipment catalogue. One chunk reading 'repeat the check after a power failure' is never retrieved, and exact part-number queries return thematically similar but wrong passages. Which TWO changes fix these problems?",
+    "type": "multi",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Split the supplier contracts into fixed-size pieces regardless of headings, since structure should not influence the chunk boundaries.",
+        "rationale": "Where headings are reliable, structure-aware chunking keeps a clause with its heading and performs better than a blind split.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Make each chunk an entire document so that every chunk carries all of its own surrounding context for the embedding model.",
+        "rationale": "Whole-document chunks match everything weakly and spend tokens on text that the question does not need.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Index the catalogue with hybrid search, combining embeddings with a keyword method such as BM25 for the exact part numbers.",
+        "rationale": "Correct. Embedding search often misses exact strings. Corpora with identifiers need keyword matching alongside similarity.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Embed the catalogue with one model version and the user queries with a newer one, to improve how well the two match.",
+        "rationale": "Mixing embedding models between corpus and query degrades retrieval silently. The version must be pinned across both.",
+        "is_correct": false
+      },
+      {
+        "label": "E",
+        "body": "Prepend a short, chunk-specific explanation naming the parent procedure to each chunk before it is embedded and indexed.",
+        "rationale": "Correct. Contextual retrieval restores context lost at the chunk boundary, which is why the power-failure chunk could not be found.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000003006001",
+    "task_code": "3.6",
+    "domain": 3,
+    "stem": "An enterprise assistant must answer three query families: the current stock level of part K-4402 (live ERP data), a summary of a 300-page data-retention policy (staff ask in everyday words), and how clause 14 changed across three supplier contracts. Which retrieval design fits?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Embed the ERP data nightly and run one semantic index over the stock data, the manual and the contracts for every question.",
+        "rationale": "Embedded live data is stale the moment it is indexed, and one strategy forced onto all three shapes brings the wrong failure mode to two of them.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Run an agentic search loop for all three families so that every question gets the most thorough retrieval the system can give.",
+        "rationale": "Agentic retrieval spends latency and tokens on precision that a stock lookup never needed. A query tool answers that in one step.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "A query tool against the ERP for stock, semantic retrieval over the manual, and agentic multi-hop retrieval for the contract comparison.",
+        "rationale": "Correct. Each family gets the strategy matched to its data shape and query pattern. Hybrid designs like this are the usual right answer.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Use keyword search alone for all three families, since exact tokens such as the part number and the clause number are present.",
+        "rationale": "Staff phrase policy questions in everyday words that rarely match the manual's terms, so keyword-only retrieval would miss them.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000003006002",
+    "task_code": "3.6",
+    "domain": 3,
+    "stem": "A compliance team at an energy supplier must find every customer complaint about a wrongly calculated bill across several thousand archived cases. Missing a relevant complaint is the costly failure. Which strategy fits best?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Hybrid search that combines embeddings and keywords, followed by reranking of the candidates, to maximise recall over the archive.",
+        "rationale": "Correct. Recall-critical work justifies hybrid search plus reranking, because a gap in coverage is the expensive failure.",
+        "is_correct": true
+      },
+      {
+        "label": "B",
+        "body": "A text-to-SQL query against the billing database, since billing data is structured and the database can answer it exactly.",
+        "rationale": "Complaints are narrative text, not rows in the billing system. A structured query would not find them.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "A single embedding query that returns a small number of results, to keep latency low for the people running the audit.",
+        "rationale": "A small top-k single query favours speed and precision, and it risks missing relevant complaints, which is the failure that matters here.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Load the entire complaints archive into the cached system prompt so that the model can see every case on each request.",
+        "rationale": "A corpus of several thousand cases is too large for that to be sensible, and it brings context rot and cost on every request.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000003007001",
+    "task_code": "3.7",
+    "domain": 3,
+    "stem": "A company needs (a) its ticketing system available in claude.ai for support staff, in Claude Code for engineers, and to an API-based triage service; (b) a nightly job where an agent summarises the day's incidents; (c) a bespoke invoice-OCR step used by one billing pipeline. Which integration design fits?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "One MCP server for each of the three needs, so that every integration is built on the same standard and can be reused later.",
+        "rationale": "An MCP server for a single-consumer, bespoke step adds auth and operations burden with no reuse, and the nightly job has no client to serve.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "A stdio MCP server for ticketing, a peer agent service for the nightly summary, and a headless run for the invoice OCR.",
+        "rationale": "A stdio server is local and single-client, so it cannot serve three surfaces. The other two picks also swap the right mechanisms.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "A direct API integration written separately inside each of the three consumers, so that nothing depends on a shared server.",
+        "rationale": "Three surfaces each rebuilding the same ticketing connection is exactly the M-times-N cost that a shared MCP server removes.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "A shared MCP server for ticketing, a headless SDK or CLI run for the nightly job, and a direct integration for the OCR step.",
+        "rationale": "Correct. Reuse across several surfaces suits MCP, unattended runs suit headless, and a single consumer suits a direct call.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000003007002",
+    "task_code": "3.7",
+    "domain": 3,
+    "stem": "A gym chain wants its class-booking capability shared by a remote server that front-desk staff, developers and a member app all use. A teammate says MCP is not suitable because MCP servers run locally over stdio, and proposes a custom REST integration per client. What is the best response?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Run one stdio MCP server on every client machine, so each client launches its own local copy of the booking server.",
+        "rationale": "That gives each client its own copy and its own deployment, instead of one shared server. It loses the shared, central capability.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Keep MCP and deploy the server over streamable HTTP, a standard MCP transport for remote, shared servers with several clients.",
+        "rationale": "Correct. Transports are deployment topology inside MCP. Streamable HTTP is MCP, and one server then serves every client without custom builds.",
+        "is_correct": true
+      },
+      {
+        "label": "C",
+        "body": "Accept the custom REST integrations, since a protocol built for local subprocesses has no remote option and cannot serve shared clients.",
+        "rationale": "The premise is wrong: MCP defines streamable HTTP for remote servers. Three custom integrations repeat the M-times-N cost.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Switch to a peer agent service that wraps the booking system, so that each client talks to the agent over its own interface.",
+        "rationale": "Booking is a fixed operation. An agent wrapper adds tokens, latency and a new failure point over a plain tool, and does not solve sharing.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000003008001",
+    "task_code": "3.8",
+    "domain": 3,
+    "stem": "An enterprise copilot must eventually reach 200+ internal tools and a large policy library. A typical request uses two or three tools and a few policy passages. The interactive SLA is tight, and five core tools appear in nearly every session. Which context strategy fits?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Defer every tool, including the five core ones, behind search so that nothing at all is loaded until a request asks for it.",
+        "rationale": "Forcing the tools used in nearly every session through search adds round trips against a tight SLA, when the cache would serve them cheaply.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Load all 200 tools and the whole policy library into the prompt and cache the prefix so that every request starts instantly.",
+        "rationale": "Caching makes the prefix cheaper, not smaller. The content still fills the window, dilutes attention and degrades tool selection.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Keep the five core tools loaded and cached, and put the rest behind tool search, with policy passages fetched by retrieval.",
+        "rationale": "Correct. A small, hot, stable core stays monolithic and cached, while the long tail sits behind discovery. This serves both the large surface and the tight SLA.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Cap the copilot at twenty tools permanently, so that the toolset stays small enough to load in full on each request.",
+        "rationale": "A permanent cap abandons the stated requirement to reach 200+ tools. Discovery exists so that a growing surface need not load whole.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000003008002",
+    "task_code": "3.8",
+    "domain": 3,
+    "stem": "A supermarket's order assistant could use about 150 other tools, a recall procedure and a policy library, though almost every message only tracks an order or changes a delivery slot. Which TWO observations favour placing capability behind discovery rather than loading it upfront?",
+    "type": "multi",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "The recall procedure and the policy library are rarely needed, so loading them on every message would be wasted cost.",
+        "rationale": "Correct. Rarely used capability belongs behind discovery, such as a skill or retrieval, and costs almost nothing until it is triggered.",
+        "is_correct": true
+      },
+      {
+        "label": "B",
+        "body": "The order-tracking and delivery tools are used in nearly every session, and their definitions rarely change.",
+        "rationale": "Used constantly and stable, so this favours loading them upfront where caching serves them cheaply. It supports the hot core.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "The surface is large, but each request uses only a small slice of it, so most loaded definitions would go unused.",
+        "rationale": "Correct. A large surface with a small slice per request is the first decision cue for progressive discovery.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Customers wait on the live site, so every capability should be discovered on demand to keep each request as light as it can be.",
+        "rationale": "A tight latency budget limits discovery hops, so it argues for keeping the hot core loaded and not for deferring everything.",
+        "is_correct": false
+      },
+      {
+        "label": "E",
+        "body": "The context window is large enough to hold every definition, so nothing has to be selected for any particular request.",
+        "rationale": "Fitting in the window is not a decision cue. Selection accuracy and attention degrade with load well before the window is full.",
+        "is_correct": false
+      }
+    ]
+  }
+]
