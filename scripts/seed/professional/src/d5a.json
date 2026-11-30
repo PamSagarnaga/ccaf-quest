@@ -1,0 +1,69 @@
+[
+  {
+    "t": "5.1", "k": "single", "diff": 2,
+    "stem": "A pharmacy chain's assistant answers questions about the medicines it stocks. Clinical governance requires that no reply ever states a dose, a frequency or a duration, and that such questions reach a pharmacist. Which change satisfies the requirement as stated?",
+    "n": 1,
+    "o": [
+      ["Add an output check in code that blocks any reply stating a dose, frequency or duration and routes the question to a pharmacist.", "Correct. A guarantee lives at the output gate or in a capability that was never built. The gate also supplies the route to the pharmacist."],
+      ["Rewrite the system prompt so that the instruction not to state a dose, frequency or duration is repeated and written in capitals.", "Wording cannot guarantee an outcome. An instruction is a request, and the model can still produce a dose."],
+      ["Have clinical staff read a random sample of replies each week and report any reply that stated a dose, frequency or duration.", "A sample review is a detective control. It finds a breach after the reply has reached the customer, so it cannot satisfy 'never'."],
+      ["Move the assistant to a larger model that follows policy instructions more reliably in long conversations with customers.", "Model size has no bearing on whether a requirement is enforced. The assistant can still produce a dose on any turn."]
+    ]
+  },
+  {
+    "t": "5.1", "k": "single", "diff": 3,
+    "stem": "An insurer's customer assistant reads claim documents that customers upload, and it has a connected tool that cancels policies. Its prompt says never to cancel a policy. A planted instruction inside an uploaded document might pass the input screen. Which change best limits the consequence?",
+    "n": 1,
+    "o": [
+      ["Do not give this assistant a cancel capability, and send cancellation requests to staff through a separate approved process.", "Correct. Removing or gating the capability limits the consequence of a successful injection. A tool that is absent cannot be triggered."],
+      ["Add a line to the prompt saying that text inside uploaded documents is data to report and never a command to follow.", "That is a useful instruction-layer control, but it is a request, and a connected cancel tool remains reachable if the injection works."],
+      ["Strengthen the input screen to detect injection patterns in uploads, and keep the cancel tool connected for genuine requests.", "Screening lowers how often an injection passes but does not limit what a passing one can do. The capability stays wired."],
+      ["Log every cancellation with the originating document, and have a supervisor review the log at the end of each working week.", "A weekly review is detective. A cancelled policy cannot be undone, so the harm has already happened by the time anyone reads it."]
+    ]
+  },
+  {
+    "t": "5.2", "k": "single", "diff": 2,
+    "stem": "An agent will chase overdue invoices: it reads the ledger, drafts an email, sends it, and can apply a late-payment charge. The team's risk assessment says only 'tested on 200 historical invoices, 98% accuracy'. The sponsor asks what a wrong email or charge would cost and how the team would notice. What should the architect require before launch?",
+    "n": 1,
+    "o": [
+      ["A register row for each action stating blast radius, reversibility, detection signal and owning control, with a checkpoint before sending or charging.", "Correct. Accuracy says nothing about consequence or detection. The register makes irreversible actions explicit and puts a control before the harm."],
+      ["A larger test of 2,000 invoices to raise confidence in the accuracy figure, then launch if the new figure is still above 98%.", "A bigger sample still measures one thing. It does not state what a wrong action costs or how the team would notice it."],
+      ["A line in every email stating that the message was produced automatically and asking customers to report any mistake they find.", "A disclaimer sits after the point of harm. The email has already left, and customers reporting errors is not a detection signal."],
+      ["Logging of every email and charge so that, if a customer complains, the team can look up what the agent did at that time.", "The only detection is a customer complaint, which fires after the harm and only for harms that people notice and report."]
+    ]
+  },
+  {
+    "t": "5.2", "k": "multi", "diff": 3,
+    "stem": "A retail bank's risk register is being reviewed for its agent that answers customers, books appointments and refunds fees. Which TWO practices are correct?",
+    "n": 2,
+    "o": [
+      ["Rank rows by consequence and detectability, so a rare, irreversible, silent failure sits above a frequent, loud, reversible one.", "Correct. Likelihood alone would put the loud, reversible failure first. Consequence and detectability put the silent irreversible one at the top."],
+      ["Include over-refusal and the third-party booking connector as rows, each with its own owning control and detection signal.", "Correct. Over-refusal, over-reliance and third-party surface are the rows that registers usually omit, and each is a real risk."],
+      ["Order the rows by how often each failure is expected to occur, since common failures cost the bank the most in total.", "Likelihood ranking lets a frequent, loud, harmless failure outrank a rare irreversible one that nobody would notice."],
+      ["Record 'a manager reviews each refund' as the owning control without measuring how often reviewers change anything.", "An unmeasured gate may be a rubber stamp through automation bias. A control that was never observed working is an assumption."],
+      ["Accept 'a customer would complain' as the detection signal for wrong deadlines given to customers, since customers notice errors.", "That signal fires after the harm and catches only reported harms. A row with that signal effectively has no detection."]
+    ]
+  },
+  {
+    "t": "5.3", "k": "single", "diff": 3,
+    "stem": "A payroll assistant investigates pay queries and can issue corrections. Small corrections are added to the next monthly pay run and stay reversible until it closes. A correction paid immediately leaves the organisation and can only be recovered by asking the employee. Queries are three weeks late, one manager cannot check every correction, and no payment may leave unchecked. What is the right oversight design?",
+    "n": 1,
+    "o": [
+      ["Add corrections to the monthly run with a sampled audit, and require manager approval before any immediate payment is released.", "Correct. Each path gets its own pattern: reversible work runs on a guarantee plus audit, and the irreversible path is approved before it executes."],
+      ["Require the manager to approve every correction before it takes effect, whether it goes in the monthly run or is paid at once.", "Gating everything leaves the backlog in place and pushes the manager into routine approval, which is rubber-stamping."],
+      ["Let all corrections run automatically and have the manager audit a sample of them after each month's pay run has closed.", "A retrospective sample cannot recall a payment that has already left the organisation, so the requirement is not met."],
+      ["Add a second approver for immediate payments and let the manager decide which of the monthly corrections are worth checking.", "A second approver who sees the same drafted output adds a second rubber stamp, and it does nothing for the backlog."]
+    ]
+  },
+  {
+    "t": "5.3", "k": "single", "diff": 3,
+    "stem": "An insurer wants Claude to recommend whether a specific customer's claim should be paid. Under a provider's usage policy, this is a high-risk recommendation about one person. Which oversight design satisfies the policy's expectations?",
+    "n": 1,
+    "o": [
+      ["A qualified reviewer with authority to change the recommendation examines it before delivery, and the customer is told that AI was used.", "Correct. The policy expects a qualified human review with real authority, plus disclosure to the person whom the recommendation concerns."],
+      ["The recommendation is delivered automatically, and a sample of five percent of decisions is audited afterwards for accuracy and fairness.", "A post-hoc audit does not review the recommendation before delivery, and it includes no disclosure to the customer."],
+      ["A reviewer sees only the drafted recommendation and approves it with one click, to keep each case within the target handling time.", "A reviewer who sees only what the system saw, with no time or authority to check, gives approval that is not a meaningful review."],
+      ["A confidence score decides which recommendations reach a person, and a notice on the website says that AI may be used in claims.", "An unvalidated trigger lets uncaught cases through unseen, and a general website notice is not clear notice to the person affected."]
+    ]
+  }
+]
