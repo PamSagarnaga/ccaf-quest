@@ -20,6 +20,9 @@ export async function getProBank(): Promise<ProQuestion[]> {
   } catch {
     // fall through to the bundled bank
   }
+  console.warn(
+    "[pro] pro_questions unavailable or empty; serving the bundled question bank"
+  );
   return bundledBank;
 }
 
