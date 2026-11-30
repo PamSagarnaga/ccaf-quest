@@ -1,0 +1,212 @@
+[
+  {
+    "id": "c0a70000-0000-4000-8000-000004004001",
+    "task_code": "4.4",
+    "domain": 4,
+    "stem": "A policy assistant starts inventing clause numbers two days after the policy corpus was re-imported. Traces of the failing cases show that the retrieved passages no longer contain the cited sections. Latency, model and prompt are unchanged. What should the team do?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Add a stronger instruction to the prompt telling the assistant to cite only clause numbers that really exist in the policy library.",
+        "rationale": "No instruction can restore passages that retrieval no longer supplies. This patches downstream of the real fault.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Set the temperature to zero so that the assistant stops guessing and gives the same careful answer to each repeated question.",
+        "rationale": "Temperature does not diagnose or fix a missing-context failure, and it is not fully deterministic. The traces show retrieval at fault.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Repair the retrieval and indexing stage so that the re-import is complete and re-embedded, then add the failing inputs as regression cases.",
+        "rationale": "Correct. This is a grounding failure: the model answers from bad context, so the fix belongs in the pipeline, and the failures become permanent tests.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Upgrade to a larger model tier so that the assistant is better at noticing when a retrieved passage lacks the section it cites.",
+        "rationale": "A stronger model fabricates just as fluently from a broken index, and the upgrade is costly. Nothing in the evidence points at capability.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000004004002",
+    "task_code": "4.4",
+    "domain": 4,
+    "stem": "A hotel assistant tells a guest that a rate is refundable. The trace shows that retrieval returned the correct passage, which states the rate is non-refundable, and the index is current. Which response fits this failure?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Re-embed and re-index the whole rate corpus, because wrong answers about rates must mean that the index holds stale content.",
+        "rationale": "The trace shows the right passage was retrieved from a current index, so the pipeline is not the failing layer.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Retrieve more passages for each question so that the model has additional evidence that the rate is non-refundable.",
+        "rationale": "The model already had the right passage and still contradicted it. More context does not make it follow what it was given.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Move to the largest model tier at once, since a stronger model will read the passage correctly for every rate on the site.",
+        "rationale": "An upgrade is only diagnosed after a stronger-tier test confirms a capability gap. Grounding techniques are cheaper and address this signature.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Apply grounding discipline in the prompt: restrict answers to the provided text, require a supporting quote, allow 'I don't know', and measure faithfulness.",
+        "rationale": "Correct. The right passage was supplied and the answer contradicted it. That is a generation failure, fixed with prompt-level grounding.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000004005001",
+    "task_code": "4.5",
+    "domain": 4,
+    "stem": "A nightly compliance sweep summarises 30,000 different documents on a premium model with one request each. Finance wants the cost cut by changing the pipeline, and no model may replace the premium one unless tests show it meets the quality bar. Evals show that a mid-tier model matches summary quality on a representative sample. What should the architect do?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Enable streaming on each summary request so that the premium model completes every document sooner and the sweep is cheaper.",
+        "rationale": "Streaming changes perceived latency for a person watching, not total time or cost, and nobody is watching a nightly job.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Keep the premium model and turn on prompt caching for the documents, since 30,000 requests give plenty of chances to reuse a prefix.",
+        "rationale": "The documents are all different, so their content cannot be cached. Caching helps only a stable repeated prefix.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Move to the smallest available model for all documents right away, and review the summaries once the sweep has finished running.",
+        "rationale": "The smallest model has no eval evidence behind it, so the saving is measured while the quality loss stays hidden.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Run the sweep through the batch interface on the mid-tier model that the evals show clears the bar, since nobody waits on a nightly job.",
+        "rationale": "Correct. Batch suits asynchronous work with no waiting user, and right-sizing is backed by eval evidence that the quality bar holds.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000004005002",
+    "task_code": "4.5",
+    "domain": 4,
+    "stem": "A car manufacturer runs a booking chat for guests, a supplier-invoice pipeline, and a nightly sort of customer reviews into praise and complaints. Which TWO optimisations fit the workloads?",
+    "type": "multi",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Stream the booking chat's replies so that guests see text while the model is still generating the rest of the answer.",
+        "rationale": "Correct. Streaming reduces perceived latency where a human is watching, which is the chat surface.",
+        "is_correct": true
+      },
+      {
+        "label": "B",
+        "body": "Move the invoice pipeline to the smallest model now and skip the evals, since the cost saving is easy to measure.",
+        "rationale": "The saving is measured but the quality loss is not. The evals must be re-run before the smaller model ships.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Cache the full text of each unique supplier invoice, so that every later request about it reads the cached copy cheaply.",
+        "rationale": "Each invoice is different content, so there is no repeated prefix to reuse. A shared instruction prefix could be cached instead.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Send the booking chat through the batch interface to claim its discount, because the saving is large for a busy service.",
+        "rationale": "Guests are waiting for the replies. Batch is asynchronous, so an interactive surface cannot use it, however large the saving.",
+        "is_correct": false
+      },
+      {
+        "label": "E",
+        "body": "Send the nightly review sort through batch processing, since nobody is waiting and the work is a simple classification.",
+        "rationale": "Correct. The cue for batch is the absence of a waiting user, and the discount applies to bulk asynchronous work.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000004006001",
+    "task_code": "4.6",
+    "domain": 4,
+    "stem": "Three months after launch, a procurement assistant's satisfaction scores fall. All release evals passed, and the uptime and mean-latency dashboards are green. The team must learn what has changed before altering the system, and catch any further decline before users report it. What should the team do?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Re-run the original release evaluation suite on the same cases every night and treat any drop in its score as the warning.",
+        "rationale": "The suite measures the cases of the past. Drift arrives in production traffic that those cases may no longer resemble.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Tighten the uptime and mean-latency alerts so that the team is paged at the first sign of any slowdown in the service.",
+        "rationale": "Both dashboards are already green. Uptime and averages do not measure wrongness, so tighter alerts would still stay silent.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Wait for more complaints to accumulate so that the pattern is clear, and then investigate the most frequent complaint in depth.",
+        "rationale": "Complaints are the signal that arrives last, and each one comes from a user who has already been let down.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Score a sample of live traffic continuously with checks and a calibrated judge, watch leading indicators against launch baselines, and read traces for the changes.",
+        "rationale": "Correct. Continuous evaluation measures quality now, leading indicators warn early, and traces show what changed before anything is altered.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000004006002",
+    "task_code": "4.6",
+    "domain": 4,
+    "stem": "After tracing wrong tax answers to a refreshed guidance library, a firm's team repaired retrieval and closed the incident. Which step completes the incident loop?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Wait for the next scheduled release evaluation to see whether the fix has held in the weeks since the repair.",
+        "rationale": "No case in that evaluation covers the failure, so a return of the problem could pass unnoticed until users report it.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Switch the judge to a larger model so that future answers are scored more strictly and wrong answers are caught sooner.",
+        "rationale": "A stricter judge does not create a test for this failure, and it would still be unvalidated against human labels.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Raise the alert threshold so that a similar dip is less likely to page the team again on a quiet night.",
+        "rationale": "That hides the next occurrence instead of protecting against it. Nothing would detect the same failure coming back.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Add the failing inputs as regression cases, and re-baseline the metrics if the refresh legitimately moved the baseline.",
+        "rationale": "Correct. Regression cases make the fix testable, and a legitimate change needs a new baseline so that later comparisons mean something.",
+        "is_correct": true
+      }
+    ]
+  }
+]
