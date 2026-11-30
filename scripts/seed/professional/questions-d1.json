@@ -1,0 +1,428 @@
+[
+  {
+    "id": "c0a70000-0000-4000-8000-000001001001",
+    "task_code": "1.1",
+    "domain": 1,
+    "stem": "An insurer wants AI in its claims department, and a claims handler must still approve every settlement. A time-and-motion study shows 70% of handler time goes on summarising claim files and drafting settlement letters. Which solution should the architect propose first?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Deploy a general-purpose claims assistant for handlers to use on any task, then collect feedback over several months to learn where it helps most.",
+        "rationale": "A general assistant has no baseline to beat and no stateable success criterion. The study already names the high-volume workflow to start with.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Build an agent with tools for every claims system so that it can work each file autonomously and report back when it finishes.",
+        "rationale": "An agent for a bounded drafting task is over-engineered, and its unpredictable paths add risk with no matching measurable benefit.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Draft file summaries and settlement letters inside the handlers' existing tool, keep handler approval, and measure handling time per claim.",
+        "rationale": "Correct. It targets the measured cost driver, keeps the required approval, and has a baseline and metric, so its value is measurable and its risk bounded.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Automate settlement decisions end to end so that the approval step is removed and the full handling time is eliminated.",
+        "rationale": "This breaks a stated constraint: every settlement must be approved by a handler. Constraints eliminate architectures before value is considered.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001001002",
+    "task_code": "1.1",
+    "domain": 1,
+    "stem": "A security firm's guards write free-text incident reports. The firm wants client summaries and correct billable hours per site. Which TWO sub-tasks should stay in deterministic code rather than go to Claude?",
+    "type": "multi",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Summarising several free-text incident narratives into one readable paragraph for the client's weekly update.",
+        "rationale": "Synthesis over unstructured text is intrinsically a language task, so it belongs on the model side of the boundary.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Extracting the incident type, location and time from each report that a guard wrote in their own free-text words.",
+        "rationale": "Pulling structured fields out of free text needs language understanding. The output is then validated by code.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Validating that every extracted report record has the required fields, in the right types, before anything is stored.",
+        "rationale": "Correct. Fixed-schema validation is fully specified by rules, so code does it exactly and testably.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Judging whether the tone of a drafted summary is suitable for a client who has recently raised a complaint.",
+        "rationale": "Judgement over unstructured input is a model strength, ideally with a person reviewing the draft before it is sent.",
+        "is_correct": false
+      },
+      {
+        "label": "E",
+        "body": "Calculating billable hours for each site from the structured shift records using the contract's fixed rate rules.",
+        "rationale": "Correct. A rule-bound calculation is cheaper, faster and exactly correct in code; a model adds cost, latency and error for no added capability.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001002001",
+    "task_code": "1.2",
+    "domain": 1,
+    "stem": "A team ships a contract-review assistant: lawyers upload a contract, Claude analyses it, and a risk report is emailed back. Lawyers say quality is inconsistent, but the team cannot say which reports were wrong or why. Which change addresses the root cause?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Upgrade to the most capable model available so that the risk analysis is more consistent across every contract the team receives.",
+        "rationale": "Without evaluation and feedback capture nobody can measure whether the upgrade changed anything. It swaps the easy stage instead of fixing the absent one.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Lengthen the prompt with more detailed risk definitions and worked examples so that the model has fuller guidance for every contract type it sees.",
+        "rationale": "More prompt cannot fix unmeasurable quality. There is still no data on which outputs were wrong, so the team could not tell if it helped.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Add a feedback stage that captures lawyer corrections and a graded sample of reports, and routes both into prompt and retrieval changes.",
+        "rationale": "Correct. Inconsistent quality that nobody can explain is a missing feedback loop. Capturing corrections makes quality measurable and improvable.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Retrieve more reference clauses for each contract so that the analysis step is given a larger body of context to work from.",
+        "rationale": "More retrieval adds capability in the wrong place. The root cause is that no stage records which outputs were wrong or why.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001002002",
+    "task_code": "1.2",
+    "domain": 1,
+    "stem": "A supermarket's email assistant sometimes times out, and the retry logic has refunded one customer twice for the same order. Which TWO measures best address the double refund and the silent failures in this design?",
+    "type": "multi",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Validate only that the model's reply matches the output schema before sending it on to the refund system.",
+        "rationale": "Schema validity does not stop a duplicate side effect, and business-rule checks are needed as well. It does not address retries.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Retry the model call immediately and repeatedly until it succeeds, so that no email is ever left without a reply.",
+        "rationale": "Immediate repeated retries, with no backoff, add load and re-run side effects. They also do not give the failure any visible path.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Return a polite default reply when the call times out so the customer always receives something and no error is shown.",
+        "rationale": "A default reply that looks like success is silent failure. Nobody is told to check it, which is the worst available outcome.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Give the refund call an idempotency key so that a retried call has the same effect as a single call.",
+        "rationale": "Correct. A retry reruns the call, so a side effect can run twice. Idempotency makes the repeat harmless.",
+        "is_correct": true
+      },
+      {
+        "label": "E",
+        "body": "Route the email to a human staff queue when the model call times out, instead of returning an empty reply.",
+        "rationale": "Correct. Every failure mode needs an explicit degraded path. A queue for staff is one, and failure is never silent.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001003001",
+    "task_code": "1.3",
+    "domain": 1,
+    "stem": "Support tickets must be classified into five categories, then answered from a knowledge base or escalated to a human. Each category has its own answering rules, and a change to one category's rules must not alter answers in the others. Volume is high, and behaviour must be consistent and auditable. Which architecture fits best?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "A prompt chain in which one stage reads the ticket, the next applies all five sets of rules, and a final stage writes the reply.",
+        "rationale": "Chaining fits sequential dependent stages, not distinct categories. One shared rules stage means a change for one category can affect the rest.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "An orchestrator that spawns a worker per ticket and lets each worker choose its own approach and its own answering rules.",
+        "rationale": "Orchestrator-workers is for subtasks that cannot be predicted in advance. Here they can be, so it adds cost and breaks consistency.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "A routing workflow in which a classifier dispatches each ticket to a handler specialised for that category's rules.",
+        "rationale": "Correct. Distinct input categories with separate rules are the selection cue for routing. It is predictable, auditable and isolates each category.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "An autonomous agent that decides at run time how to classify, search and answer each ticket with the tools it is given.",
+        "rationale": "The steps are known, so agent flexibility adds cost and unpredictable paths that conflict with the audit requirement.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001003002",
+    "task_code": "1.3",
+    "domain": 1,
+    "stem": "A university student-services team proposes a generator and evaluator loop that redrafts replies until the evaluator approves them. No written standard for a good reply exists. What should the architect do?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Replace the loop with an autonomous agent that explores each request step by step and decides for itself when a reply is good enough to send.",
+        "rationale": "An agent has the same missing standard and adds cost, latency and unpredictable paths. It does not remove the need for criteria.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Switch to orchestrator-workers so that a central model splits each request and several workers draft parts of the reply in parallel.",
+        "rationale": "That pattern is for subtasks that cannot be predicted in advance. It does not supply the missing definition of a good reply.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Adopt the loop and instruct the evaluator to judge overall quality, since the model can recognise a good reply when it sees one.",
+        "rationale": "Without criteria the loop cannot terminate meaningfully and its verdicts cannot be tested. The precondition is not met.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Write explicit evaluation criteria first, then test whether iterating against them measurably improves replies before adopting the loop.",
+        "rationale": "Correct. Evaluator-optimizer needs clear criteria and measurable value from iteration. Without criteria the evaluator has nothing to check against.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001004001",
+    "task_code": "1.4",
+    "domain": 1,
+    "stem": "A due-diligence system uses a coordinator plus six parallel research subagents. Final reports keep arriving with three sections nearly identical to each other and two risk areas missing entirely. What is the root cause?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "The coordinator never partitioned the work, so its briefs overlap in some areas and leave other areas uncovered.",
+        "rationale": "Correct. Duplication plus gaps in one output is the signature of unpartitioned decomposition. The fix is mutually exclusive, explicitly bounded briefs.",
+        "is_correct": true
+      },
+      {
+        "label": "B",
+        "body": "Six subagents are too few for the breadth of the task, so adding more of them would cover the two missing risk areas.",
+        "rationale": "More agents with the same unpartitioned briefs produce more duplication, not more coverage.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "The subagents share one context window, so they repeat each other's work because each one sees all the other findings.",
+        "rationale": "Subagents start with a fresh context and do not see each other's findings, so this is not what is happening.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "The subagents are not capable enough to search thoroughly, so a larger model for each of them would remove the duplicates.",
+        "rationale": "A stronger model given the same overlapping briefs produces the same overlap. The failure starts in the coordinator's briefs.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001004002",
+    "task_code": "1.4",
+    "domain": 1,
+    "stem": "A coordinator spawns a subagent to research payment provider three. The subagent returns fees for every payment method, though the company needs only card payments and bank transfers. What is the most likely cause, and the fix?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "The subagent started with a fresh context, so the coordinator must put the requirement, output format and boundaries in its brief.",
+        "rationale": "Correct. A normal subagent does not inherit the coordinator's conversation. Delegation quality, meaning the brief, determines system quality.",
+        "is_correct": true
+      },
+      {
+        "label": "B",
+        "body": "The subagent read another subagent's findings and copied them, so each subagent should be told to ignore its peers' results.",
+        "rationale": "Subagents do not see other subagents' findings. Nothing was copied, and an instruction to ignore them would change nothing.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "The subagent's model is too small to follow a requirement, so the coordinator should use a larger model for every subagent.",
+        "rationale": "The requirement was never in the subagent's context. A larger model cannot follow an instruction it was not given.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "The subagent inherited the coordinator's whole conversation and was distracted by it, so the coordinator should trim its own history.",
+        "rationale": "A subagent that is not a fork does not inherit the coordinator's conversation. Trimming it would not change what the subagent knows.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001005001",
+    "task_code": "1.5",
+    "domain": 1,
+    "stem": "A compliance team checks 400-page loan agreements against 60 policy rules. A single-prompt approach finds violations inconsistently: some sections are analysed thoroughly and others barely. What should the architect design?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "The same single prompt sent to a model with a larger context window so that the whole agreement is held in view at once.",
+        "rationale": "The material already fits. The problem is uneven attention, and a model holding 400 pages still dilutes across them.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Per-section local passes that give every section a full analysis, plus a separate integration pass for rules that span sections.",
+        "rationale": "Correct. Local passes give consistent depth, and the integration pass finds cross-unit issues. Both parts are needed.",
+        "is_correct": true
+      },
+      {
+        "label": "C",
+        "body": "One pass over the whole agreement with a longer prompt that restates all sixty rules and tells the model to be thorough.",
+        "rationale": "Restating the rules does not fix diluted attention. The fix is structural: smaller units, each given a complete pass.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Per-section local passes only, with each section analysed alone and the separate findings merged into one report afterwards.",
+        "rationale": "Cross-unit issues such as rules that span sections are invisible to local passes by design, so an integration pass is mandatory.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001005002",
+    "task_code": "1.5",
+    "domain": 1,
+    "stem": "A payments company's dispute pipeline passes free-text summaries between stages. A hallucinated payment ID in stage two has reached the decision stage as a confident conclusion. Which TWO changes best fix this?",
+    "type": "multi",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Insert a reviewer stage that rereads the stage-two prose and tells the pipeline whether the summary seems plausible.",
+        "rationale": "A plausibility read over prose is another probabilistic step, not a check. It cannot confirm that an ID exists.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Define a schema for each stage's output, with payment IDs and message references as explicit fields.",
+        "rationale": "Correct. Structured intermediate output makes stages independently testable and carries attribution through the pipeline.",
+        "is_correct": true
+      },
+      {
+        "label": "C",
+        "body": "Ask stage two to write longer summaries that explain its reasoning, so the next stage has more detail to work from.",
+        "rationale": "Longer prose gives the next stage more to re-interpret and does not make the invented ID detectable or testable.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Add a programmatic acceptance gate that checks every payment ID exists before the decision stage starts.",
+        "rationale": "Correct. A code gate stops one bad intermediate value from growing into a confident conclusion in a later stage.",
+        "is_correct": true
+      },
+      {
+        "label": "E",
+        "body": "Move the decision stage to a larger model so that it is better at noticing when an earlier stage has made an error.",
+        "rationale": "A larger model reading free-text prose still cannot check an ID against records. The error needs a check in code.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001006001",
+    "task_code": "1.6",
+    "domain": 1,
+    "stem": "A bank wants a customer-email drafting assistant for relationship managers, with a p95 latency of 3 seconds and a strict maximum cost per email. Which design best fits the constraints?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Send each draft request to the batch interface, since asynchronous batch processing halves the cost of every model call that it handles.",
+        "rationale": "Batch results arrive later, so they are too slow for a manager waiting on the request path, whatever the saving.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Run the largest model with its full context window so that no design decision has to be traded against output quality.",
+        "rationale": "The largest model by default ignores the stated cost and latency constraints. Model choice is a per-task decision against criteria.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "One call to a right-sized model, with static policy and tools placed first so prompt caching applies, and a per-stage latency budget.",
+        "rationale": "Correct. A single call fits the p95, and caching serves both cost and latency on the request path.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Two sequential calls on the largest model, one to draft and one to critique, so that quality is as high as it can be.",
+        "rationale": "Stage times add up, so two sequential large-model calls do not fit a 3-second p95 and also raise the cost per email.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000001006002",
+    "task_code": "1.6",
+    "domain": 1,
+    "stem": "A hotel chain's staff currently write every room description by hand, and the chain proposes having Claude draft them. Which business value pillar does this initiative serve?",
+    "type": "single",
+    "difficulty": 1,
+    "options": [
+      {
+        "label": "A",
+        "body": "Productivity, because the copywriters are the people the initiative serves and each of them will produce more with its help.",
+        "rationale": "Productivity applies to assisted people. Here the process is being automated, so efficiency is the better fit.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Efficiency, because the business already produces room descriptions and the project does the same work with less human input.",
+        "rationale": "Correct. Automating an existing process is efficiency, whatever the vendor's slides call it. Ask whether the capability already existed.",
+        "is_correct": true
+      },
+      {
+        "label": "C",
+        "body": "Transformation, because drafting by model is a new way of working that changes how the hotel chain operates every day.",
+        "rationale": "Transformation means a capability that was not previously possible. Room descriptions already exist, so this only speeds up an existing task.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Performance SLAs, because the descriptions will be delivered to the website within a contractual time that the chain commits to.",
+        "rationale": "No latency, availability or quality commitment is described. The initiative is about doing existing work with less effort.",
+        "is_correct": false
+      }
+    ]
+  }
+]

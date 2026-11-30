@@ -1,0 +1,137 @@
+[
+  {
+    "t": "1.1", "k": "single", "diff": 2,
+    "stem": "An insurer wants AI in its claims department, and a claims handler must still approve every settlement. A time-and-motion study shows 70% of handler time goes on summarising claim files and drafting settlement letters. Which solution should the architect propose first?",
+    "n": 1,
+    "o": [
+      ["Draft file summaries and settlement letters inside the handlers' existing tool, keep handler approval, and measure handling time per claim.", "Correct. It targets the measured cost driver, keeps the required approval, and has a baseline and metric, so its value is measurable and its risk bounded."],
+      ["Deploy a general-purpose claims assistant for handlers to use on any task, then collect feedback over several months to learn where it helps most.", "A general assistant has no baseline to beat and no stateable success criterion. The study already names the high-volume workflow to start with."],
+      ["Automate settlement decisions end to end so that the approval step is removed and the full handling time is eliminated.", "This breaks a stated constraint: every settlement must be approved by a handler. Constraints eliminate architectures before value is considered."],
+      ["Build an agent with tools for every claims system so that it can work each file autonomously and report back when it finishes.", "An agent for a bounded drafting task is over-engineered, and its unpredictable paths add risk with no matching measurable benefit."]
+    ]
+  },
+  {
+    "t": "1.1", "k": "multi", "diff": 2,
+    "stem": "A security firm's guards write free-text incident reports. The firm wants client summaries and correct billable hours per site. Which TWO sub-tasks should stay in deterministic code rather than go to Claude?",
+    "n": 2,
+    "o": [
+      ["Calculating billable hours for each site from the structured shift records using the contract's fixed rate rules.", "Correct. A rule-bound calculation is cheaper, faster and exactly correct in code; a model adds cost, latency and error for no added capability."],
+      ["Validating that every extracted report record has the required fields, in the right types, before anything is stored.", "Correct. Fixed-schema validation is fully specified by rules, so code does it exactly and testably."],
+      ["Summarising several free-text incident narratives into one readable paragraph for the client's weekly update.", "Synthesis over unstructured text is intrinsically a language task, so it belongs on the model side of the boundary."],
+      ["Extracting the incident type, location and time from each report that a guard wrote in their own free-text words.", "Pulling structured fields out of free text needs language understanding. The output is then validated by code."],
+      ["Judging whether the tone of a drafted summary is suitable for a client who has recently raised a complaint.", "Judgement over unstructured input is a model strength, ideally with a person reviewing the draft before it is sent."]
+    ]
+  },
+  {
+    "t": "1.2", "k": "single", "diff": 2,
+    "stem": "A team ships a contract-review assistant: lawyers upload a contract, Claude analyses it, and a risk report is emailed back. Lawyers say quality is inconsistent, but the team cannot say which reports were wrong or why. Which change addresses the root cause?",
+    "n": 1,
+    "o": [
+      ["Add a feedback stage that captures lawyer corrections and a graded sample of reports, and routes both into prompt and retrieval changes.", "Correct. Inconsistent quality that nobody can explain is a missing feedback loop. Capturing corrections makes quality measurable and improvable."],
+      ["Upgrade to the most capable model available so that the risk analysis is more consistent across every contract the team receives.", "Without evaluation and feedback capture nobody can measure whether the upgrade changed anything. It swaps the easy stage instead of fixing the absent one."],
+      ["Lengthen the prompt with more detailed risk definitions and worked examples so that the model has fuller guidance for every contract type it sees.", "More prompt cannot fix unmeasurable quality. There is still no data on which outputs were wrong, so the team could not tell if it helped."],
+      ["Retrieve more reference clauses for each contract so that the analysis step is given a larger body of context to work from.", "More retrieval adds capability in the wrong place. The root cause is that no stage records which outputs were wrong or why."]
+    ]
+  },
+  {
+    "t": "1.2", "k": "multi", "diff": 3,
+    "stem": "A supermarket's email assistant sometimes times out, and the retry logic has refunded one customer twice for the same order. Which TWO measures best address the double refund and the silent failures in this design?",
+    "n": 2,
+    "o": [
+      ["Give the refund call an idempotency key so that a retried call has the same effect as a single call.", "Correct. A retry reruns the call, so a side effect can run twice. Idempotency makes the repeat harmless."],
+      ["Route the email to a human staff queue when the model call times out, instead of returning an empty reply.", "Correct. Every failure mode needs an explicit degraded path. A queue for staff is one, and failure is never silent."],
+      ["Retry the model call immediately and repeatedly until it succeeds, so that no email is ever left without a reply.", "Immediate repeated retries, with no backoff, add load and re-run side effects. They also do not give the failure any visible path."],
+      ["Return a polite default reply when the call times out so the customer always receives something and no error is shown.", "A default reply that looks like success is silent failure. Nobody is told to check it, which is the worst available outcome."],
+      ["Validate only that the model's reply matches the output schema before sending it on to the refund system.", "Schema validity does not stop a duplicate side effect, and business-rule checks are needed as well. It does not address retries."]
+    ]
+  },
+  {
+    "t": "1.3", "k": "single", "diff": 2,
+    "stem": "Support tickets must be classified into five categories, then answered from a knowledge base or escalated to a human. Each category has its own answering rules, and a change to one category's rules must not alter answers in the others. Volume is high, and behaviour must be consistent and auditable. Which architecture fits best?",
+    "n": 1,
+    "o": [
+      ["A routing workflow in which a classifier dispatches each ticket to a handler specialised for that category's rules.", "Correct. Distinct input categories with separate rules are the selection cue for routing. It is predictable, auditable and isolates each category."],
+      ["An autonomous agent that decides at run time how to classify, search and answer each ticket with the tools it is given.", "The steps are known, so agent flexibility adds cost and unpredictable paths that conflict with the audit requirement."],
+      ["A prompt chain in which one stage reads the ticket, the next applies all five sets of rules, and a final stage writes the reply.", "Chaining fits sequential dependent stages, not distinct categories. One shared rules stage means a change for one category can affect the rest."],
+      ["An orchestrator that spawns a worker per ticket and lets each worker choose its own approach and its own answering rules.", "Orchestrator-workers is for subtasks that cannot be predicted in advance. Here they can be, so it adds cost and breaks consistency."]
+    ]
+  },
+  {
+    "t": "1.3", "k": "single", "diff": 3,
+    "stem": "A university student-services team proposes a generator and evaluator loop that redrafts replies until the evaluator approves them. No written standard for a good reply exists. What should the architect do?",
+    "n": 1,
+    "o": [
+      ["Write explicit evaluation criteria first, then test whether iterating against them measurably improves replies before adopting the loop.", "Correct. Evaluator-optimizer needs clear criteria and measurable value from iteration. Without criteria the evaluator has nothing to check against."],
+      ["Adopt the loop and instruct the evaluator to judge overall quality, since the model can recognise a good reply when it sees one.", "Without criteria the loop cannot terminate meaningfully and its verdicts cannot be tested. The precondition is not met."],
+      ["Replace the loop with an autonomous agent that explores each request step by step and decides for itself when a reply is good enough to send.", "An agent has the same missing standard and adds cost, latency and unpredictable paths. It does not remove the need for criteria."],
+      ["Switch to orchestrator-workers so that a central model splits each request and several workers draft parts of the reply in parallel.", "That pattern is for subtasks that cannot be predicted in advance. It does not supply the missing definition of a good reply."]
+    ]
+  },
+  {
+    "t": "1.4", "k": "single", "diff": 2,
+    "stem": "A due-diligence system uses a coordinator plus six parallel research subagents. Final reports keep arriving with three sections nearly identical to each other and two risk areas missing entirely. What is the root cause?",
+    "n": 1,
+    "o": [
+      ["The coordinator never partitioned the work, so its briefs overlap in some areas and leave other areas uncovered.", "Correct. Duplication plus gaps in one output is the signature of unpartitioned decomposition. The fix is mutually exclusive, explicitly bounded briefs."],
+      ["The subagents are not capable enough to search thoroughly, so a larger model for each of them would remove the duplicates.", "A stronger model given the same overlapping briefs produces the same overlap. The failure starts in the coordinator's briefs."],
+      ["Six subagents are too few for the breadth of the task, so adding more of them would cover the two missing risk areas.", "More agents with the same unpartitioned briefs produce more duplication, not more coverage."],
+      ["The subagents share one context window, so they repeat each other's work because each one sees all the other findings.", "Subagents start with a fresh context and do not see each other's findings, so this is not what is happening."]
+    ]
+  },
+  {
+    "t": "1.4", "k": "single", "diff": 3,
+    "stem": "A coordinator spawns a subagent to research payment provider three. The subagent returns fees for every payment method, though the company needs only card payments and bank transfers. What is the most likely cause, and the fix?",
+    "n": 1,
+    "o": [
+      ["The subagent started with a fresh context, so the coordinator must put the requirement, output format and boundaries in its brief.", "Correct. A normal subagent does not inherit the coordinator's conversation. Delegation quality, meaning the brief, determines system quality."],
+      ["The subagent inherited the coordinator's whole conversation and was distracted by it, so the coordinator should trim its own history.", "A subagent that is not a fork does not inherit the coordinator's conversation. Trimming it would not change what the subagent knows."],
+      ["The subagent read another subagent's findings and copied them, so each subagent should be told to ignore its peers' results.", "Subagents do not see other subagents' findings. Nothing was copied, and an instruction to ignore them would change nothing."],
+      ["The subagent's model is too small to follow a requirement, so the coordinator should use a larger model for every subagent.", "The requirement was never in the subagent's context. A larger model cannot follow an instruction it was not given."]
+    ]
+  },
+  {
+    "t": "1.5", "k": "single", "diff": 2,
+    "stem": "A compliance team checks 400-page loan agreements against 60 policy rules. A single-prompt approach finds violations inconsistently: some sections are analysed thoroughly and others barely. What should the architect design?",
+    "n": 1,
+    "o": [
+      ["Per-section local passes that give every section a full analysis, plus a separate integration pass for rules that span sections.", "Correct. Local passes give consistent depth, and the integration pass finds cross-unit issues. Both parts are needed."],
+      ["The same single prompt sent to a model with a larger context window so that the whole agreement is held in view at once.", "The material already fits. The problem is uneven attention, and a model holding 400 pages still dilutes across them."],
+      ["Per-section local passes only, with each section analysed alone and the separate findings merged into one report afterwards.", "Cross-unit issues such as rules that span sections are invisible to local passes by design, so an integration pass is mandatory."],
+      ["One pass over the whole agreement with a longer prompt that restates all sixty rules and tells the model to be thorough.", "Restating the rules does not fix diluted attention. The fix is structural: smaller units, each given a complete pass."]
+    ]
+  },
+  {
+    "t": "1.5", "k": "multi", "diff": 3,
+    "stem": "A payments company's dispute pipeline passes free-text summaries between stages. A hallucinated payment ID in stage two has reached the decision stage as a confident conclusion. Which TWO changes best fix this?",
+    "n": 2,
+    "o": [
+      ["Define a schema for each stage's output, with payment IDs and message references as explicit fields.", "Correct. Structured intermediate output makes stages independently testable and carries attribution through the pipeline."],
+      ["Add a programmatic acceptance gate that checks every payment ID exists before the decision stage starts.", "Correct. A code gate stops one bad intermediate value from growing into a confident conclusion in a later stage."],
+      ["Ask stage two to write longer summaries that explain its reasoning, so the next stage has more detail to work from.", "Longer prose gives the next stage more to re-interpret and does not make the invented ID detectable or testable."],
+      ["Move the decision stage to a larger model so that it is better at noticing when an earlier stage has made an error.", "A larger model reading free-text prose still cannot check an ID against records. The error needs a check in code."],
+      ["Insert a reviewer stage that rereads the stage-two prose and tells the pipeline whether the summary seems plausible.", "A plausibility read over prose is another probabilistic step, not a check. It cannot confirm that an ID exists."]
+    ]
+  },
+  {
+    "t": "1.6", "k": "single", "diff": 2,
+    "stem": "A bank wants a customer-email drafting assistant for relationship managers, with a p95 latency of 3 seconds and a strict maximum cost per email. Which design best fits the constraints?",
+    "n": 1,
+    "o": [
+      ["One call to a right-sized model, with static policy and tools placed first so prompt caching applies, and a per-stage latency budget.", "Correct. A single call fits the p95, and caching serves both cost and latency on the request path."],
+      ["Two sequential calls on the largest model, one to draft and one to critique, so that quality is as high as it can be.", "Stage times add up, so two sequential large-model calls do not fit a 3-second p95 and also raise the cost per email."],
+      ["Send each draft request to the batch interface, since asynchronous batch processing halves the cost of every model call that it handles.", "Batch results arrive later, so they are too slow for a manager waiting on the request path, whatever the saving."],
+      ["Run the largest model with its full context window so that no design decision has to be traded against output quality.", "The largest model by default ignores the stated cost and latency constraints. Model choice is a per-task decision against criteria."]
+    ]
+  },
+  {
+    "t": "1.6", "k": "single", "diff": 1,
+    "stem": "A hotel chain's staff currently write every room description by hand, and the chain proposes having Claude draft them. Which business value pillar does this initiative serve?",
+    "n": 1,
+    "o": [
+      ["Efficiency, because the business already produces room descriptions and the project does the same work with less human input.", "Correct. Automating an existing process is efficiency, whatever the vendor's slides call it. Ask whether the capability already existed."],
+      ["Transformation, because drafting by model is a new way of working that changes how the hotel chain operates every day.", "Transformation means a capability that was not previously possible. Room descriptions already exist, so this only speeds up an existing task."],
+      ["Productivity, because the copywriters are the people the initiative serves and each of them will produce more with its help.", "Productivity applies to assisted people. Here the process is being automated, so efficiency is the better fit."],
+      ["Performance SLAs, because the descriptions will be delivered to the website within a contractual time that the chain commits to.", "No latency, availability or quality commitment is described. The initiative is about doing existing work with less effort."]
+    ]
+  }
+]
