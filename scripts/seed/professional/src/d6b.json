@@ -15,7 +15,7 @@
     "stem": "A hospital group's engineers inherited a policy assistant with a full component diagram but no record of why choices were made. They keep re-arguing why it answers only from approved documents. What should be added, and how should it be kept?",
     "n": 1,
     "o": [
-      ["Decision records with context, options, criteria, consequences accepted and a revisit condition, kept append-only with superseded entries marked, not deleted.", "Correct. Records preserve the reasoning and evidence, and keeping them append-only stops a settled question from looking open."],
+      ["Append-only decision records with options, criteria, consequences accepted and a revisit condition; superseded entries are marked.", "Correct. Records preserve the reasoning and evidence, and keeping them append-only stops a settled question from looking open."],
       ["A week-by-week narrative of the project so that engineers can follow how the original team reached each of its decisions.", "A narrative of the past does not change what a competent stranger would do. Judgement and evidence are what need to be handed over."],
       ["A richer component diagram that names the engineer who built each part so that questions can be put to the right person.", "A diagram shows what exists, not why. The original builders will leave, so the reasoning has to be written down."],
       ["A longer list of known limitations on the team wiki, updated after each incident by whoever happens to be on call.", "Limitations describe the system's weaknesses but not the options weighed or the conditions under which a choice should be revisited."]
@@ -26,7 +26,7 @@
     "stem": "A distributor's pricing-support assistant has run quietly for five months. The sponsor wants it extended to a second product line. Nobody has re-run the evaluation baseline since handover, the corpus has been refreshed twice, and the model version used for the baseline is now deprecated. What should the architect do?",
     "n": 1,
     "o": [
-      ["Re-run the baseline on the refreshed corpus, test and re-benchmark the replacement model before the retirement date, and gate the extension on the results.", "Correct. A quiet system with changed inputs is not proven healthy. Deprecation is a scheduled re-validation, and iteration must be evidence-gated."],
+      ["Re-run the baseline on the refreshed corpus, re-test the replacement model before retirement, and gate the extension on results.", "Correct. A quiet system with changed inputs is not proven healthy. Deprecation is a scheduled re-validation, and iteration must be evidence-gated."],
       ["Proceed with the extension now, since five months without complaints show that the assistant is healthy and stable in production.", "Complaints are the latest and most expensive signal. Two corpus refreshes and an unrerun baseline mean that nothing proves current quality."],
       ["Hand the deprecation notice to the vendor-relationship owner, since the retirement date and the replacement are commercial matters.", "Re-validating the system against its baseline on a new version is an architectural obligation that cannot be passed on."],
       ["Extend the assistant by editing its prompt for the second product line, and watch user feedback to see whether anything breaks.", "Prompt edits with no regression suite fix one case and silently change others, and feedback arrives only after users are affected."]
@@ -37,7 +37,7 @@
     "stem": "An energy supplier's bill-question assistant is nearly built. Early production logs show that most users are business customers, but discovery described household users and set the success criteria and error costs accordingly. What should the architect do?",
     "n": 1,
     "o": [
-      ["Return to discovery to re-establish the users, the consequence of error and the criteria, then re-enter design with the corrected assumptions.", "Correct. Phases can go backwards. Production evidence that contradicts a discovery assumption is cheapest to act on early."],
+      ["Return to discovery to re-establish the users, the consequence of error and the criteria, then re-enter design.", "Correct. Phases can go backwards. Production evidence that contradicts a discovery assumption is cheapest to act on early."],
       ["Carry on building to the existing plan, since the design, the schedule and the success criteria were all approved by the sponsor.", "Continuing against an assumption already known to be false meets the date but does not achieve the outcome."],
       ["Record business customers as a possible later scope item, and launch as planned so that the delivery date is not missed.", "That reframes a contradiction of the core assumption as future scope, leaving the launch to rest on criteria that fit the wrong users."],
       ["Add business-bill examples to the prompt and launch on schedule, then tune the answers in response to feedback after launch.", "Prompt tuning does not revisit the consequence of error or the success criteria, which were set for different users."]

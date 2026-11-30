@@ -61,7 +61,7 @@
       },
       {
         "label": "D",
-        "body": "Apply grounding discipline in the prompt: restrict answers to the provided text, require a supporting quote, allow 'I don't know', and measure faithfulness.",
+        "body": "Ground the prompt: answer only from the provided text, require a quote, allow 'I don't know', and measure faithfulness.",
         "rationale": "Correct. The right passage was supplied and the answer contradicted it. That is a generation failure, fixed with prompt-level grounding.",
         "is_correct": true
       }
@@ -169,7 +169,7 @@
       },
       {
         "label": "D",
-        "body": "Score a sample of live traffic continuously with checks and a calibrated judge, watch leading indicators against launch baselines, and read traces for the changes.",
+        "body": "Continuously score sampled live traffic with checks and a calibrated judge, track leading indicators, and read traces.",
         "rationale": "Correct. Continuous evaluation measures quality now, leading indicators warn early, and traces show what changed before anything is altered.",
         "is_correct": true
       }

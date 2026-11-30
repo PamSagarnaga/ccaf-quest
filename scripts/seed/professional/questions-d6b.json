@@ -61,7 +61,7 @@
       },
       {
         "label": "D",
-        "body": "Decision records with context, options, criteria, consequences accepted and a revisit condition, kept append-only with superseded entries marked, not deleted.",
+        "body": "Append-only decision records with options, criteria, consequences accepted and a revisit condition; superseded entries are marked.",
         "rationale": "Correct. Records preserve the reasoning and evidence, and keeping them append-only stops a settled question from looking open.",
         "is_correct": true
       }
@@ -95,7 +95,7 @@
       },
       {
         "label": "D",
-        "body": "Re-run the baseline on the refreshed corpus, test and re-benchmark the replacement model before the retirement date, and gate the extension on the results.",
+        "body": "Re-run the baseline on the refreshed corpus, re-test the replacement model before retirement, and gate the extension on results.",
         "rationale": "Correct. A quiet system with changed inputs is not proven healthy. Deprecation is a scheduled re-validation, and iteration must be evidence-gated.",
         "is_correct": true
       }
@@ -117,7 +117,7 @@
       },
       {
         "label": "B",
-        "body": "Return to discovery to re-establish the users, the consequence of error and the criteria, then re-enter design with the corrected assumptions.",
+        "body": "Return to discovery to re-establish the users, the consequence of error and the criteria, then re-enter design.",
         "rationale": "Correct. Phases can go backwards. Production evidence that contradicts a discovery assumption is cheapest to act on early.",
         "is_correct": true
       },

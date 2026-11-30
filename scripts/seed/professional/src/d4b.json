@@ -15,7 +15,7 @@
     "stem": "A hotel assistant tells a guest that a rate is refundable. The trace shows that retrieval returned the correct passage, which states the rate is non-refundable, and the index is current. Which response fits this failure?",
     "n": 1,
     "o": [
-      ["Apply grounding discipline in the prompt: restrict answers to the provided text, require a supporting quote, allow 'I don't know', and measure faithfulness.", "Correct. The right passage was supplied and the answer contradicted it. That is a generation failure, fixed with prompt-level grounding."],
+      ["Ground the prompt: answer only from the provided text, require a quote, allow 'I don't know', and measure faithfulness.", "Correct. The right passage was supplied and the answer contradicted it. That is a generation failure, fixed with prompt-level grounding."],
       ["Re-embed and re-index the whole rate corpus, because wrong answers about rates must mean that the index holds stale content.", "The trace shows the right passage was retrieved from a current index, so the pipeline is not the failing layer."],
       ["Move to the largest model tier at once, since a stronger model will read the passage correctly for every rate on the site.", "An upgrade is only diagnosed after a stronger-tier test confirms a capability gap. Grounding techniques are cheaper and address this signature."],
       ["Retrieve more passages for each question so that the model has additional evidence that the rate is non-refundable.", "The model already had the right passage and still contradicted it. More context does not make it follow what it was given."]
@@ -49,7 +49,7 @@
     "stem": "Three months after launch, a procurement assistant's satisfaction scores fall. All release evals passed, and the uptime and mean-latency dashboards are green. The team must learn what has changed before altering the system, and catch any further decline before users report it. What should the team do?",
     "n": 1,
     "o": [
-      ["Score a sample of live traffic continuously with checks and a calibrated judge, watch leading indicators against launch baselines, and read traces for the changes.", "Correct. Continuous evaluation measures quality now, leading indicators warn early, and traces show what changed before anything is altered."],
+      ["Continuously score sampled live traffic with checks and a calibrated judge, track leading indicators, and read traces.", "Correct. Continuous evaluation measures quality now, leading indicators warn early, and traces show what changed before anything is altered."],
       ["Wait for more complaints to accumulate so that the pattern is clear, and then investigate the most frequent complaint in depth.", "Complaints are the signal that arrives last, and each one comes from a user who has already been let down."],
       ["Tighten the uptime and mean-latency alerts so that the team is paged at the first sign of any slowdown in the service.", "Both dashboards are already green. Uptime and averages do not measure wrongness, so tighter alerts would still stay silent."],
       ["Re-run the original release evaluation suite on the same cases every night and treat any drop in its score as the warning.", "The suite measures the cases of the past. Drift arrives in production traffic that those cases may no longer resemble."]

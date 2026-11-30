@@ -15,7 +15,7 @@
       },
       {
         "label": "B",
-        "body": "Send the vendor only the fields that the task needs, pseudonymised with the key kept inside, with the contract signed first and a retention limit on the evaluation set.",
+        "body": "Send the vendor only the fields needed, pseudonymised with the key kept inside, sign the contract first, and limit retention of the evaluation set.",
         "rationale": "Correct. Minimise at the boundary, put the agreement before the data flow, and give every copy, including the evaluation set, a purpose and a retention limit.",
         "is_correct": true
       },
@@ -89,7 +89,7 @@
       },
       {
         "label": "B",
-        "body": "Treat the channel as a proxy, measure outcomes by cohort against a named fairness criterion, fix the cause, and keep a person adjudicating affected cases.",
+        "body": "Treat the channel as a proxy, measure outcomes by cohort against a named fairness criterion, and keep a person adjudicating.",
         "rationale": "Correct. Proxies carry the protected information, so measure outcomes by cohort, name the criterion, and constrain the decision with live monitoring.",
         "is_correct": true
       },

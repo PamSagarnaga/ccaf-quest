@@ -89,7 +89,7 @@
       },
       {
         "label": "C",
-        "body": "A register row for each action stating blast radius, reversibility, detection signal and owning control, with a checkpoint before sending or charging.",
+        "body": "A register row per action with blast radius, detection signal and owning control, and a checkpoint before sending or charging.",
         "rationale": "Correct. Accuracy says nothing about consequence or detection. The register makes irreversible actions explicit and puts a control before the harm.",
         "is_correct": true
       },

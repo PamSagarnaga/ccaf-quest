@@ -27,7 +27,7 @@
     "stem": "An enterprise assistant must answer three query families: the current stock level of part K-4402 (live ERP data), a summary of a 300-page data-retention policy (staff ask in everyday words), and how clause 14 changed across three supplier contracts. Which retrieval design fits?",
     "n": 1,
     "o": [
-      ["A query tool against the ERP for stock, semantic retrieval over the manual, and agentic multi-hop retrieval for the contract comparison.", "Correct. Each family gets the strategy matched to its data shape and query pattern. Hybrid designs like this are the usual right answer."],
+      ["A query tool for the ERP stock, semantic retrieval over the manual, and agentic retrieval for the contract comparison.", "Correct. Each family gets the strategy matched to its data shape and query pattern. Hybrid designs like this are the usual right answer."],
       ["Embed the ERP data nightly and run one semantic index over the stock data, the manual and the contracts for every question.", "Embedded live data is stale the moment it is indexed, and one strategy forced onto all three shapes brings the wrong failure mode to two of them."],
       ["Use keyword search alone for all three families, since exact tokens such as the part number and the clause number are present.", "Staff phrase policy questions in everyday words that rarely match the manual's terms, so keyword-only retrieval would miss them."],
       ["Run an agentic search loop for all three families so that every question gets the most thorough retrieval the system can give.", "Agentic retrieval spends latency and tokens on precision that a stock lookup never needed. A query tool answers that in one step."]

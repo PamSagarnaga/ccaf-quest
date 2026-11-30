@@ -38,7 +38,7 @@
     "stem": "An airline's parts-ordering MCP server accepts the staff member's OAuth token and forwards it unchanged to the supplier's API, to keep the design simple. What is wrong with this, and what is the fix?",
     "n": 1,
     "o": [
-      ["It is token passthrough, which the MCP specification forbids. The server should call the supplier using its own, separately scoped credential.", "Correct. Passthrough breaks audience validation and attribution and bypasses token-bound controls. Each hop authenticates for itself."],
+      ["Token passthrough, which the MCP specification forbids. The server should call the supplier with its own scoped credential.", "Correct. Passthrough breaks audience validation and attribution and bypasses token-bound controls. Each hop authenticates for itself."],
       ["Nothing is wrong if the token is short-lived and encrypted in transit, since the supplier then receives a valid, well-protected credential.", "Lifetime and transport encryption do not fix the problem. The token was not issued for the supplier, and attribution is still lost."],
       ["It is acceptable as long as the server writes an audit entry for each forwarded call, because the audit trail restores attribution.", "A log cannot repair audience validation or the downstream system's wrong view of who is calling. The pattern is forbidden outright."],
       ["The only issue is that the token may expire during a long request, so the server should refresh it and keep forwarding it.", "Refreshing the token keeps the forbidden pattern running. Expiry is not the defect; forwarding a token to a server it was not issued for is."]
@@ -60,7 +60,7 @@
     "stem": "A pipeline's consumer parses the model's complete JSON reply before acting, and p95 latency misses its SLA. Traces show that generation time is the dominant term. A teammate proposes enabling streaming. What is the best response?",
     "n": 1,
     "o": [
-      ["Cut generated tokens with a tighter output contract and try a smaller model, re-measuring accuracy against the quality threshold afterwards.", "Correct. Generation is the dominant term, so reduce it directly. A smaller model is valid only once accuracy is re-measured."],
+      ["Cut generated tokens with a tighter output contract and try a smaller model, re-measuring accuracy afterwards.", "Correct. Generation is the dominant term, so reduce it directly. A smaller model is valid only once accuracy is re-measured."],
       ["Enable streaming, because tokens will then arrive sooner and the pipeline will finish its work earlier than it does today.", "Streaming helps perceived latency for people. A parser that waits for the last token gains nothing, so total time is unchanged."],
       ["Parallelise the downstream steps that consume the JSON, so that all of them can start at the same moment as the reply arrives.", "Only independent calls parallelise, and the dominant term is generation time, which this leaves untouched."],
       ["Remove the verification pass from the path entirely, so that the pipeline has fewer stages and every request finishes sooner.", "That cuts a term that the traces do not show as dominant, and it may sacrifice the accuracy that the use case requires."]
@@ -71,7 +71,7 @@
     "stem": "A document assistant serves 200k requests a day through a five-stage pipeline. Support reports that it sometimes makes things up, while engineering sees green dashboards (uptime, mean latency). The team needs to find where each invented answer starts and how often it happens. What should it build?",
     "n": 1,
     "o": [
-      ["End-to-end tracing with a correlation id per request, plus automated evaluation of sampled traffic, with every detected failure kept in full.", "Correct. Traces show which stage failed, and sampled evaluation makes quality a measurable signal that infrastructure metrics cannot provide."],
+      ["End-to-end tracing with a correlation id per request, plus automated evaluation of sampled traffic and every failure kept.", "Correct. Traces show which stage failed, and sampled evaluation makes quality a measurable signal that infrastructure metrics cannot provide."],
       ["More uptime and latency alerting with tighter thresholds, so that the team is told as soon as the service dips below target.", "The dashboards are already green. Infrastructure metrics cannot see fabricated answers, so more of them adds nothing."],
       ["Full prompt and output logging for every request, retained indefinitely, so that any single complaint can be looked up later.", "Cost scales with volume, the payloads capture user data, and nobody reads that volume. It fails on cost and on privacy."],
       ["A routine of re-running each reported input several times, to see whether the invented answer appears again on a later attempt.", "Non-determinism makes single re-runs uninformative whether the failure repeats or not. The trace already holds the evidence."]

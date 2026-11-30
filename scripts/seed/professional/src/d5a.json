@@ -26,7 +26,7 @@
     "stem": "An agent will chase overdue invoices: it reads the ledger, drafts an email, sends it, and can apply a late-payment charge. The team's risk assessment says only 'tested on 200 historical invoices, 98% accuracy'. The sponsor asks what a wrong email or charge would cost and how the team would notice. What should the architect require before launch?",
     "n": 1,
     "o": [
-      ["A register row for each action stating blast radius, reversibility, detection signal and owning control, with a checkpoint before sending or charging.", "Correct. Accuracy says nothing about consequence or detection. The register makes irreversible actions explicit and puts a control before the harm."],
+      ["A register row per action with blast radius, detection signal and owning control, and a checkpoint before sending or charging.", "Correct. Accuracy says nothing about consequence or detection. The register makes irreversible actions explicit and puts a control before the harm."],
       ["A larger test of 2,000 invoices to raise confidence in the accuracy figure, then launch if the new figure is still above 98%.", "A bigger sample still measures one thing. It does not state what a wrong action costs or how the team would notice it."],
       ["A line in every email stating that the message was produced automatically and asking customers to report any mistake they find.", "A disclaimer sits after the point of harm. The email has already left, and customers reporting errors is not a detection signal."],
       ["Logging of every email and charge so that, if a customer complains, the team can look up what the agent did at that time.", "The only detection is a customer complaint, which fires after the harm and only for harms that people notice and report."]

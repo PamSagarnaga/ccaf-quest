@@ -55,7 +55,7 @@
       },
       {
         "label": "C",
-        "body": "The correct compensation amount appears in at least 98% of a held-out set of 500 past claims, serious errors stay below 0.5%, and p95 response is under 8 seconds.",
+        "body": "The correct amount appears in at least 98% of 500 held-out past claims, serious errors stay under 0.5%, and p95 is under 8 seconds.",
         "rationale": "Correct. It names a metric, a threshold, a held-out population, a severity split and a latency bound, so it can be passed or failed.",
         "is_correct": true
       },
@@ -95,7 +95,7 @@
       },
       {
         "label": "D",
-        "body": "Show her the measured error rates and cost comparison with a recommendation, let her decide, and record the decision and what would reopen it.",
+        "body": "Show her the measured error rates and costs with a recommendation, let her decide, and record what would reopen it.",
         "rationale": "Correct. The owner decides with all the facts. The architect measures, explains the trade-off, recommends and records the revisit condition.",
         "is_correct": true
       }
@@ -157,7 +157,7 @@
       },
       {
         "label": "B",
-        "body": "A p95 that the full pipeline is measured to meet across the whole queue, with the multi-policy segment's own stated target, window and breach behaviour.",
+        "body": "A p95 the pipeline is measured to meet across the queue, with the multi-policy segment's own target and breach behaviour.",
         "rationale": "Correct. It rests on the measured envelope, covers everyone, and states the segment openly with its own plan instead of hiding it.",
         "is_correct": true
       },
@@ -203,7 +203,7 @@
       },
       {
         "label": "D",
-        "body": "A report form that captures the trace or reproducible input, with a visible triage outcome, and confirmed failures added to the regression set.",
+        "body": "A report form that captures the trace or input, with a visible triage outcome, and confirmed failures added to the regression set.",
         "rationale": "Correct. Feedback has to produce evidence and a disposition, and confirmed failures feed the regression set that protects the fix.",
         "is_correct": true
       }

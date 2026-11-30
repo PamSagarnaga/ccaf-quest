@@ -123,7 +123,7 @@
       },
       {
         "label": "B",
-        "body": "It is token passthrough, which the MCP specification forbids. The server should call the supplier using its own, separately scoped credential.",
+        "body": "Token passthrough, which the MCP specification forbids. The server should call the supplier with its own scoped credential.",
         "rationale": "Correct. Passthrough breaks audience validation and attribution and bypasses token-bound controls. Each hop authenticates for itself.",
         "is_correct": true
       },
@@ -197,7 +197,7 @@
       },
       {
         "label": "C",
-        "body": "Cut generated tokens with a tighter output contract and try a smaller model, re-measuring accuracy against the quality threshold afterwards.",
+        "body": "Cut generated tokens with a tighter output contract and try a smaller model, re-measuring accuracy afterwards.",
         "rationale": "Correct. Generation is the dominant term, so reduce it directly. A smaller model is valid only once accuracy is re-measured.",
         "is_correct": true
       },
@@ -225,7 +225,7 @@
       },
       {
         "label": "B",
-        "body": "End-to-end tracing with a correlation id per request, plus automated evaluation of sampled traffic, with every detected failure kept in full.",
+        "body": "End-to-end tracing with a correlation id per request, plus automated evaluation of sampled traffic and every failure kept.",
         "rationale": "Correct. Traces show which stage failed, and sampled evaluation makes quality a measurable signal that infrastructure metrics cannot provide.",
         "is_correct": true
       },

@@ -27,7 +27,7 @@
       },
       {
         "label": "D",
-        "body": "Move classification and extraction to smaller models after benchmarking them on representative data, and keep the large model for the summary.",
+        "body": "Move classification and extraction to smaller models after benchmarking them, and keep the large model for the summary.",
         "rationale": "Correct. Right-sizing per stage cuts cost where volume is highest, evals confirm the quality bar, and the quality-sensitive summary is untouched.",
         "is_correct": true
       }

@@ -15,7 +15,7 @@
       },
       {
         "label": "B",
-        "body": "Define per-field precision and recall on a held-out labelled set, with targets and a baseline fixed before launch, plus p95 latency and cost per document.",
+        "body": "Define per-field precision and recall on a held-out set, with targets fixed before launch, plus p95 latency and cost per document.",
         "rationale": "Correct. Decision-grade metrics have a definition, a repeatable method and a target with baseline, and per-field scores show where it fails.",
         "is_correct": true
       },
@@ -101,7 +101,7 @@
       },
       {
         "label": "D",
-        "body": "Add edge, adversarial and regression cases drawn from the incidents, use code checks where possible, and calibrate the judge on human labels.",
+        "body": "Add edge, adversarial and regression cases from the incidents, use code checks where possible, and calibrate the judge.",
         "rationale": "Correct. The incidents live in populations that the set never covers, and an uncalibrated judge's scores are not evidence.",
         "is_correct": true
       }
@@ -185,7 +185,7 @@
     "options": [
       {
         "label": "A",
-        "body": "A paired-difference comparison with confidence intervals on a sample size set by power analysis, followed by an online A/B test with guard metrics.",
+        "body": "A paired-difference comparison with confidence intervals on a power-analysed sample, then an online A/B test with guard metrics.",
         "rationale": "Correct. LLM variance makes small samples noisy, so a difference that looks clear needs a proper test, and the live A/B confirms real impact.",
         "is_correct": true
       },

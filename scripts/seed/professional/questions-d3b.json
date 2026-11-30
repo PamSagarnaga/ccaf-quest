@@ -95,7 +95,7 @@
       },
       {
         "label": "C",
-        "body": "A query tool against the ERP for stock, semantic retrieval over the manual, and agentic multi-hop retrieval for the contract comparison.",
+        "body": "A query tool for the ERP stock, semantic retrieval over the manual, and agentic retrieval for the contract comparison.",
         "rationale": "Correct. Each family gets the strategy matched to its data shape and query pattern. Hybrid designs like this are the usual right answer.",
         "is_correct": true
       },
