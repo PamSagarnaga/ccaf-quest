@@ -149,6 +149,22 @@ export default function Home() {
         ))}
       </nav>
 
+      {/* Separate track: its own bank, results and progress. */}
+      <Link
+        href="/professional"
+        className="codex-panel -mt-10 mb-16 flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-300 hover:border-[color:var(--accent)]"
+      >
+        <span>
+          <span className="block font-mono text-[0.7rem] uppercase tracking-wider text-accent/80">
+            CCAR-P · separate track
+          </span>
+          <span className="mt-0.5 block font-display text-lg font-medium text-ink">
+            Professional
+          </span>
+        </span>
+        <span className="font-mono text-sm text-accent">→</span>
+      </Link>
+
       {/* ── The blueprint ── */}
       <section className="mb-16">
         <div className="mb-6 flex items-end justify-between gap-4">

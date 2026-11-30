@@ -57,6 +57,22 @@ npm run seed   # loads the blueprint + question/flashcard content
 - [ ] **Phase 7** — Generated question/flashcard bank
 - [ ] **Phase 8** — Polish + deploy
 
+## Professional track (CCAR-P)
+
+A separate module for the **Claude Certified Architect – Professional** exam, under
+`/professional`. It shares nothing with the Foundations data: own blueprint
+(`src/lib/pro/blueprint.ts`: 7 domains, 38 objectives), own tables (`pro_*`, migration
+`0003`), own question bank, and own browser/cloud keys (`ccarp_*`).
+
+- Bank: 76 questions, 2 per objective, authored in `scripts/seed/professional/src/*.json`.
+- `npm run build:pro` compiles the sources (shuffles options, assigns labels and ids).
+- `npm run qa:pro` is the quality gate: option-length spread, key-length and key-position
+  bias, wording cues, and exactly 2 questions per objective. It must exit 0 before commit.
+- `npm run seed:pro` loads the blueprint and bank into Supabase (after `db:push`). Until
+  then the module serves the bundled bank, so it works without the database.
+- Features: practice by domain or objective, a 63-item / 120-minute exam simulation with an
+  estimated scaled score, and a progress view by domain and objective.
+
 ## Note on content
 
 Raw scraped study notes (third-party prep sites) are **not** committed. Only
