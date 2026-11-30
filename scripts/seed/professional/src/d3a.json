@@ -1,0 +1,92 @@
+[
+  {
+    "t": "3.1", "k": "single", "diff": 1,
+    "stem": "An internal HR agent can read employee records, update them, generate letters, and export payroll data to CSV. It exists only to answer employees' questions about their own leave balances. Which change best reduces risk?",
+    "n": 1,
+    "o": [
+      ["Remove the update, letter and payroll-export tools, leaving only read access scoped to the asking employee's own leave data.", "Correct. Least privilege removes every capability the role does not need, so the risk no longer exists to be detected, guarded or prohibited."],
+      ["Keep every tool and add audit logging to the export and update calls so that any misuse can be traced afterwards.", "Logging is a detective control that finds abuse after the damage. The capability stays wired and reachable."],
+      ["Keep every tool but require a confirmation prompt before any update, letter or export so that a person approves each one.", "A confirmation prompt is a compensating control. It adds friction to capabilities that the role should not have at all."],
+      ["Keep every tool and add a system-prompt rule saying the agent must only discuss the asking employee's own leave balance.", "An instruction constrains behaviour, not capability. The export tool remains reachable through error, manipulation or injection."]
+    ]
+  },
+  {
+    "t": "3.1", "k": "multi", "diff": 2,
+    "stem": "A telecoms support agent only reads tickets and drafts replies. It is wired with refund and delete-account tools and with three near-identical customer-lookup tools, and it picks the wrong lookup tool fairly often. Which TWO changes are best?",
+    "n": 2,
+    "o": [
+      ["Remove the refund and delete-account tools, since this role never needs either capability and wired tools stay reachable.", "Correct. Removal eliminates the attack surface and also takes two unused definitions out of the context on every request."],
+      ["Consolidate the three lookups into one clearly described, task-scoped tool so that the model has a single obvious choice.", "Correct. Overlapping tools confuse selection and waste context. Fewer, clearly named tools improve both accuracy and speed."],
+      ["Keep the refund and delete tools and add a system-prompt line forbidding refunds and deletions for this support agent.", "A prompt prohibition is not an access control. The tools remain reachable through manipulation or prompt injection."],
+      ["Add logging to every refund and deletion call so that the security team can review any misuse of those tools afterwards.", "Logging detects abuse after the damage and leaves the unnecessary capability in place."],
+      ["Wire the platform's full catalogue of customer tools so that the agent can handle any request that a customer might raise.", "More tools add attack surface and context cost, and tool selection degrades as the number of tools grows."]
+    ]
+  },
+  {
+    "t": "3.2", "k": "single", "diff": 2,
+    "stem": "A customer-service agent answers account questions for any customer who authenticates to the web app. It calls an internal accounts API with one service credential that can read ALL customer records. A security review asks which change addresses the actual gap.",
+    "n": 1,
+    "o": [
+      ["Propagate the signed-in customer's identity on each tool call, so the accounts API scopes every read to that customer's own records.", "Correct. The gap is authorisation: the agent is a confused deputy with a broad credential. Identity propagation caps the agent at the user's rights."],
+      ["Require multi-factor authentication at the web-app login so that only verified customers are able to start a session with the agent.", "Stronger login changes who can start a session, not what the session can reach. The broad service credential is unchanged."],
+      ["Log every call that the agent makes to the accounts API, together with the customer id, so that cross-customer reads are detectable.", "Logging is detective. It records a cross-customer read after it happens and does not narrow what the credential can reach."],
+      ["Rotate the service credential on a monthly schedule so that any leaked copy of it stops working within a short period.", "Rotation limits a leak's lifetime, but the credential still reads every customer's records for every user while it is valid."]
+    ]
+  },
+  {
+    "t": "3.2", "k": "single", "diff": 3,
+    "stem": "An airline's parts-ordering MCP server accepts the staff member's OAuth token and forwards it unchanged to the supplier's API, to keep the design simple. What is wrong with this, and what is the fix?",
+    "n": 1,
+    "o": [
+      ["Token passthrough, which the MCP specification forbids. The server should call the supplier with its own scoped credential.", "Correct. Passthrough breaks audience validation and attribution and bypasses token-bound controls. Each hop authenticates for itself."],
+      ["Nothing is wrong if the token is short-lived and encrypted in transit, since the supplier then receives a valid, well-protected credential.", "Lifetime and transport encryption do not fix the problem. The token was not issued for the supplier, and attribution is still lost."],
+      ["It is acceptable as long as the server writes an audit entry for each forwarded call, because the audit trail restores attribution.", "A log cannot repair audience validation or the downstream system's wrong view of who is calling. The pattern is forbidden outright."],
+      ["The only issue is that the token may expire during a long request, so the server should refresh it and keep forwarding it.", "Refreshing the token keeps the forbidden pattern running. Expiry is not the defect; forwarding a token to a server it was not issued for is."]
+    ]
+  },
+  {
+    "t": "3.3", "k": "single", "diff": 3,
+    "stem": "A claims-triage integration needs a 2-second p95 and must not mis-route high-value claims (a measured accuracy threshold). The path is retrieval (600 ms), reranking (400 ms), then large-model classification with a verification pass (1.8 s). Which change best meets both requirements?",
+    "n": 1,
+    "o": [
+      ["Run the verification pass only on high-value claims, route the rest on a faster path, and cache the stable prompt prefix.", "Correct. Value-based routing spends the expensive control where errors are costly, and caching shortens time to first token. Both requirements are met."],
+      ["Remove reranking and the verification pass for all claims so that the path fits inside the two-second target for every claim.", "This sacrifices a named accuracy requirement for the latency target, including on the high-value claims that must not be mis-routed."],
+      ["Stream the classification result to the claims handler so that the response appears sooner while the full path stays the same.", "Streaming improves perceived latency for a person reading tokens. A pipeline that needs the whole answer gets no faster, so the p95 does not move."],
+      ["Run retrieval, reranking and classification in parallel so that the three stages finish together and the stage times no longer add.", "Reranking needs retrieval's output and classification needs both, so dependent steps keep their serial latency however they are scheduled."]
+    ]
+  },
+  {
+    "t": "3.3", "k": "single", "diff": 2,
+    "stem": "A pipeline's consumer parses the model's complete JSON reply before acting, and p95 latency misses its SLA. Traces show that generation time is the dominant term. A teammate proposes enabling streaming. What is the best response?",
+    "n": 1,
+    "o": [
+      ["Cut generated tokens with a tighter output contract and try a smaller model, re-measuring accuracy afterwards.", "Correct. Generation is the dominant term, so reduce it directly. A smaller model is valid only once accuracy is re-measured."],
+      ["Enable streaming, because tokens will then arrive sooner and the pipeline will finish its work earlier than it does today.", "Streaming helps perceived latency for people. A parser that waits for the last token gains nothing, so total time is unchanged."],
+      ["Parallelise the downstream steps that consume the JSON, so that all of them can start at the same moment as the reply arrives.", "Only independent calls parallelise, and the dominant term is generation time, which this leaves untouched."],
+      ["Remove the verification pass from the path entirely, so that the pipeline has fewer stages and every request finishes sooner.", "That cuts a term that the traces do not show as dominant, and it may sacrifice the accuracy that the use case requires."]
+    ]
+  },
+  {
+    "t": "3.4", "k": "single", "diff": 2,
+    "stem": "A document assistant serves 200k requests a day through a five-stage pipeline. Support reports that it sometimes makes things up, while engineering sees green dashboards (uptime, mean latency). The team needs to find where each invented answer starts and how often it happens. What should it build?",
+    "n": 1,
+    "o": [
+      ["End-to-end tracing with a correlation id per request, plus automated evaluation of sampled traffic and every failure kept.", "Correct. Traces show which stage failed, and sampled evaluation makes quality a measurable signal that infrastructure metrics cannot provide."],
+      ["More uptime and latency alerting with tighter thresholds, so that the team is told as soon as the service dips below target.", "The dashboards are already green. Infrastructure metrics cannot see fabricated answers, so more of them adds nothing."],
+      ["Full prompt and output logging for every request, retained indefinitely, so that any single complaint can be looked up later.", "Cost scales with volume, the payloads capture user data, and nobody reads that volume. It fails on cost and on privacy."],
+      ["A routine of re-running each reported input several times, to see whether the invented answer appears again on a later attempt.", "Non-determinism makes single re-runs uninformative whether the failure repeats or not. The trace already holds the evidence."]
+    ]
+  },
+  {
+    "t": "3.4", "k": "multi", "diff": 3,
+    "stem": "A pharmacy chain's assistant starts quoting wrong prices right after a product-page refresh. The model and latency are unchanged, and the dashboards are green. Which TWO actions fit best?",
+    "n": 2,
+    "o": [
+      ["Read the traces of affected requests to see the retrieved context and the tool results, starting at retrieval.", "Correct. The trace shows what retrieval returned. A refresh followed by wrong answers with an unchanged model points at retrieval first."],
+      ["Alert on cheap per-request signals such as token spend, refusals and tool failures, plus sampled automated quality scoring.", "Correct. Drift shows in cheap aggregate metrics, and sampled evaluation makes answer quality itself a signal that can be alerted on."],
+      ["Re-run one of the wrong-price questions several times and see whether the answer changes on any of the attempts.", "Re-running a single input proves little for a non-deterministic system, and it ignores the trace that explains the failure."],
+      ["Lower the temperature so that the assistant's replies become more consistent and a wrong price is less likely to appear.", "The failure follows a document refresh, which points at stale or irrelevant context, not at sampling randomness."],
+      ["Add more uptime alerts with tighter latency thresholds, so that the team is told quickly whenever the service looks unhealthy.", "Uptime and latency are already green. The failure is invisible to infrastructure metrics, so these alerts would stay silent."]
+    ]
+  }
+]

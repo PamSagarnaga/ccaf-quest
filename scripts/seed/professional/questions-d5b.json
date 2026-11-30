@@ -1,0 +1,150 @@
+[
+  {
+    "id": "c0a70000-0000-4000-8000-000005004001",
+    "task_code": "5.4",
+    "domain": 5,
+    "stem": "A workplace health provider builds an assistant that answers employer queries from employee health assessments. The design streams retrieved excerpts to a third-party observability vendor and keeps an evaluation set of real assessments indefinitely in a shared analytics account. The provider may not disclose health data to a vendor without a contract in place, or keep it longer than needed. What should the architect require?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Shorten the trace retention to ninety days and restrict access to the analytics account, while the full excerpts continue to flow to the vendor.",
+        "rationale": "Shorter retention and access limits do not reduce what the vendor receives, and the evaluation set still holds real assessments.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Send the vendor only the fields needed, pseudonymised with the key kept inside, sign the contract first, and limit retention of the evaluation set.",
+        "rationale": "Correct. Minimise at the boundary, put the agreement before the data flow, and give every copy, including the evaluation set, a purpose and a retention limit.",
+        "is_correct": true
+      },
+      {
+        "label": "C",
+        "body": "Encrypt the traces in transit and at rest, keep streaming the full excerpts, and sign the vendor contract at its next renewal date.",
+        "rationale": "Encryption does not reduce what the vendor receives, and signing at renewal means health data flows before any agreement restricts its use.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Add a privacy notice to the employer portal explaining the observability vendor, and keep the evaluation set under the existing analytics account.",
+        "rationale": "A notice is a real control but changes nothing about what crosses the boundary or how long the evaluation set is kept.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000005004002",
+    "task_code": "5.4",
+    "domain": 5,
+    "stem": "A health insurer's assistant answers claim queries from records that include diagnoses, and the insurer also handles claims for a federal agency. Which TWO design decisions follow from the compliance obligations?",
+    "type": "multi",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Limit the compliance assessment to the user-facing application, because logs and indexes are internal engineering details.",
+        "rationale": "Those internal stores hold the same regulated data, so excluding them leaves copies unassessed and unprotected.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Put the data processing agreement in place with the analytics vendor once the pilot has shown that the traces are useful.",
+        "rationale": "The agreement has to exist before the data moves, not after, or an unrestricted party holds the regulated data meanwhile.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Treat a vendor's FedRAMP authorisation as the agency's own authorisation to operate, so that no further approval is needed.",
+        "rationale": "FedRAMP shows that a service completed the process. The agency's authorising official still decides for their own environment.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Treat traces, the retrieval index and evaluation datasets as copies of regulated data, and inventory them for retention and deletion requests.",
+        "rationale": "Correct. Those copies are created on purpose by other domains and are the easiest to forget, yet retention, deletion and agreements reach them.",
+        "is_correct": true
+      },
+      {
+        "label": "E",
+        "body": "Prefer vendor services already authorised at the required impact level, because any service that is not authorised comes inside the agency's boundary.",
+        "rationale": "Correct. Service choice is a design decision, since an unauthorised service brings its own assessment burden inside the boundary to be authorised.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000005005001",
+    "task_code": "5.5",
+    "domain": 5,
+    "stem": "A household-insurance assistant triages claims into fast-track settlement or manual investigation, which adds six weeks. No demographic data is collected. Analysis shows telephone claims are routed to investigation far more often than identical app claims, and telephone claimants are more often older and disabled. What should the architect do?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Hide the routing score from claims handlers so that it cannot influence their decisions about which claimants to investigate.",
+        "rationale": "Hiding the score removes the evidence but does not change the outcomes that the routing produces for telephone claimants.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Treat the channel as a proxy, measure outcomes by cohort against a named fairness criterion, and keep a person adjudicating.",
+        "rationale": "Correct. Proxies carry the protected information, so measure outcomes by cohort, name the criterion, and constrain the decision with live monitoring.",
+        "is_correct": true
+      },
+      {
+        "label": "C",
+        "body": "Note that the base model's training data is the likely cause, and document this as a known limitation of the underlying model.",
+        "rationale": "Framing, decision constraint, remit and monitoring belong to the application. Blaming upstream turns a remediable finding into a permanent one.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Record that the system is fair because it collects no demographic data, and archive the analysis in the project documentation.",
+        "rationale": "Removing the attribute proves nothing. Correlated variables such as the channel reproduce the pattern, and the harm remains.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000005005002",
+    "task_code": "5.5",
+    "domain": 5,
+    "stem": "A telecoms provider uses an AI assistant to rank job applicants, and a separate AI chat assistant answers customers directly. Which TWO measures satisfy the transparency obligations?",
+    "type": "multi",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Add a clause to the terms of service stating that automated tools may be used in some of the company's customer interactions.",
+        "rationale": "A clause in the terms is not clear notice at the moment of use, and it does not tell a person that they are talking to AI.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Give a rejected applicant an outcome-based explanation in plain language, say whether a person was involved, and offer a way to contest it.",
+        "rationale": "Correct. Explainability is owed to the affected person, about their own outcome, in everyday language, with a route to challenge it.",
+        "is_correct": true
+      },
+      {
+        "label": "C",
+        "body": "Publish a model card describing the assistant's training and evaluation on the company's website for anyone who wants to read it.",
+        "rationale": "A model card answers a different question for a different audience. Nobody using the chat will read it at the moment it matters.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Tell customers at the start of each chat session, or in the product interface, that they are dealing with an AI system.",
+        "rationale": "Correct. Disclosure is owed at the point of use, so that people know they are talking to AI and not to a person.",
+        "is_correct": true
+      },
+      {
+        "label": "E",
+        "body": "Send a rejected applicant a description of the screening pipeline, covering the model, retrieval and ranking stages that were used.",
+        "rationale": "A pipeline description is a process-based explanation where an outcome-based one is owed, and gives the applicant nothing to challenge.",
+        "is_correct": false
+      }
+    ]
+  }
+]

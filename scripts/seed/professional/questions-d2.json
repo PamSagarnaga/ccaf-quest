@@ -1,0 +1,360 @@
+[
+  {
+    "id": "c0a70000-0000-4000-8000-000002001001",
+    "task_code": "2.1",
+    "domain": 2,
+    "stem": "A document pipeline classifies incoming documents (high volume, latency-sensitive), extracts structured fields, and writes an executive summary (quality-sensitive, low volume). Everything runs on the largest model and unit cost is 8x budget. The fix must ship within days without lowering summary quality. What should the architect do first?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Keep the largest model on every stage and cap output length for each request so that fewer tokens are billed for every document.",
+        "rationale": "Capping output risks truncating the summary, the one stage that must not lose quality, and leaves the premium input price on easy stages.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Move every stage to the smallest model available so the budget is met, and review summary quality after launch if complaints arrive.",
+        "rationale": "This lowers the model with no eval evidence and puts the quality risk on the summary, which the requirement says must not drop.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Keep the largest model on every stage and enable prompt caching, because caching alone will bring the spend down to budget.",
+        "rationale": "Caching helps repeated prefixes, but it does not right-size the model on high-volume easy stages, and an 8x overspend needs more than that.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Move classification and extraction to smaller models after benchmarking them, and keep the large model for the summary.",
+        "rationale": "Correct. Right-sizing per stage cuts cost where volume is highest, evals confirm the quality bar, and the quality-sensitive summary is untouched.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000002001002",
+    "task_code": "2.1",
+    "domain": 2,
+    "stem": "A production stage calls a model through a gateway name that maps to whichever model the provider currently defaults to. After a provider change, output style shifts and the team's evals no longer match what runs. What should the architect put in place?",
+    "type": "single",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Pin an explicit model version, watch deprecation notices, and re-run the evals before any planned migration to a newer model.",
+        "rationale": "Correct. A model change is an architecture change. Pinning keeps the evals testing the model that actually runs, and migration follows passing evals.",
+        "is_correct": true
+      },
+      {
+        "label": "B",
+        "body": "Keep the moving gateway name but schedule more manual reviews of production output each week to catch style changes sooner.",
+        "rationale": "Reviews detect drift after the fact. The production model still changes silently, so the evals never test the model that is serving traffic.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Move the stage to the largest model tier, since a more capable model keeps its output stable whatever the provider changes.",
+        "rationale": "A bigger tier does not stop a default from moving. Output can still shift, and the premium is paid on every request.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Wait for the provider's retirement announcement, then switch models and compare outputs once the old model stops answering requests.",
+        "rationale": "Waiting for retirement means migrating under time pressure with no eval evidence, and requests to retired models fail.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000002002001",
+    "task_code": "2.2",
+    "domain": 2,
+    "stem": "A financial-services chatbot must answer strictly from an internal policy library. Its system prompt reads only: 'You are a helpful assistant. Answer questions about company policy.' In week one it discusses a competitor, invents a policy clause, and formats answers inconsistently. Which single redesign most reduces the invented-clause risk?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Paste a short summary of the policy library into each user turn so that the policy is always the most recent text the model sees.",
+        "rationale": "Policy restated in user turns loses stable authority and the cacheable prefix, and it does not tell the model what to do when the answer is absent.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Move to a larger model and set the temperature to zero so that the replies are more careful and more consistent on every question.",
+        "rationale": "Hallucination under a vague contract is a prompt design failure. A larger model follows the same vague contract more fluently.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Add a bold line at the top of the prompt reading 'Never invent a policy clause' and leave the rest of the prompt unchanged.",
+        "rationale": "A bold rule cannot help when the model has no honest way out. Without an escape hatch it still has to produce an answer.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Restrict answers to the supplied policy text, add an explicit 'not enough information' path, and require a cited clause for each claim.",
+        "rationale": "Correct. Scope restriction plus an escape hatch and grounding removes the pressure to invent. The fix is the prompt contract, not the model.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000002002002",
+    "task_code": "2.2",
+    "domain": 2,
+    "stem": "A legal assistant's only safeguard is a system prompt telling it not to reveal fees that are not on the published list, and it processes retrieved documents and user uploads. Which TWO additions best strengthen the guardrails?",
+    "type": "multi",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Repeat the fee rule in a second paragraph at the end of the system prompt so that the model has seen the rule twice.",
+        "rationale": "Repetition adds no independent layer. If the model ignores the rule once, a copy of it in the same prompt does not enforce it.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Lower the temperature to its minimum so that the replies are more predictable and a disallowed fee is much less likely to appear.",
+        "rationale": "Lower variance does not make a disallowed answer impossible, and it provides no check on the output or the input.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Wrap retrieved documents and uploads in tags and screen inputs, so that untrusted content arrives as data and not as instructions.",
+        "rationale": "Correct. Input-side delimiting and screening is a separate layer that guards against prompt injection from untrusted content.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Validate every reply in code against the schema and the fee list before anything downstream consumes it.",
+        "rationale": "Correct. Instructions influence behaviour probabilistically; only programmatic validation can guarantee it. Output is untrusted until validated.",
+        "is_correct": true
+      },
+      {
+        "label": "E",
+        "body": "Rewrite the fee rule in capital letters with extra emphasis so that the model treats it as the highest priority in the prompt.",
+        "rationale": "Emphasis may shift behaviour a little but cannot guarantee it. It is still the same single, instruction-level layer.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000002003001",
+    "task_code": "2.3",
+    "domain": 2,
+    "stem": "A support-ticket triage system misroutes tickets that mention two products at once, and its JSON output sometimes gains a prose preamble that breaks the parser. Finance will not fund a larger model tier. What is the best fix?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Strip any text before the first brace in the reply and keep the routing logic unchanged, since the parser is the part that fails.",
+        "rationale": "That hides the preamble symptom but leaves the misrouting untouched, and it treats one failure while ignoring the other.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Turn on chain-of-thought for every ticket so that the model reasons about both products before it writes its routing answer.",
+        "rationale": "Reasoning shows a path but not where the boundary lies, and it does not fix format drift. It also adds tokens and latency to every ticket.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Set the effort level to maximum for all tickets and keep the prompt exactly as it is, so that the model thinks harder on each.",
+        "rationale": "Harder thinking does not define the boundary or the layout. The ambiguity in the prompt is still there and the cost goes up.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Add few-shot examples that include two-product boundary cases and show the exact JSON layout, wrapped in example tags.",
+        "rationale": "Correct. Few-shot is the standard fix for boundary-classification and format-compliance failures. Both are shown by example, at no model cost.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000002003002",
+    "task_code": "2.3",
+    "domain": 2,
+    "stem": "A bank's email-to-case assistant computes wrong refund totals, which span several months of fees minus an earlier partial refund. It also promises refund dates, though its prompt forbids that. Which TWO changes fix these failures most cheaply?",
+    "type": "multi",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Set the temperature to zero for every request so that the same email always produces the same total and the same wording.",
+        "rationale": "Determinism makes a wrong total repeatable. It neither teaches the calculation nor strengthens the refund-date rule.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Add several examples that show finished refund totals, so that the model can copy the pattern from the numbers it sees.",
+        "rationale": "Examples show outcomes without teaching the steps. They would add recurring tokens without fixing a multi-step reasoning failure.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Move the whole workflow to the largest model tier and leave the prompt as it is, so that both failures disappear together.",
+        "rationale": "A larger model follows an ambiguous prompt at a higher cost. Neither failure is shown to be a capability gap.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Restate the refund-date rule plainly in its own tag, since rules that are ignored need clearer instructions first.",
+        "rationale": "Correct. A stated rule that is being ignored points to unclear instructions. Clarity and structure come before any added technique.",
+        "is_correct": true
+      },
+      {
+        "label": "E",
+        "body": "Ask for step-by-step reasoning in its own tags, separate from the final answer, so the totals can be worked and checked.",
+        "rationale": "Correct. Wrong multi-step totals are a reasoning failure. Reasoning teaches the path, and tags keep the final answer parseable.",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000002004001",
+    "task_code": "2.4",
+    "domain": 2,
+    "stem": "A contract-analysis assistant holds multi-hour analyst conversations. By hour two, each request carries 150k tokens of history, including dozens of large stale tool results. Costs are 6x projection and late-conversation answers are getting worse. What should the architect do?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Compact the earlier turns and clear stale tool results with context editing, keeping working state and the current clause analysis.",
+        "rationale": "Correct. Compaction and context editing reclaim window space while preserving state. Both cost and late-conversation quality respond to a smaller, curated context.",
+        "is_correct": true
+      },
+      {
+        "label": "B",
+        "body": "Cut the history to the most recent 20k tokens on every request, so that each call stays small whatever the analyst is asking about.",
+        "rationale": "Cutting by position drops task-required context silently. Curation selects by relevance; truncation cuts blindly.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Enable prompt caching on the whole history so that the repeated tokens are cheaper and the conversation has more room to grow.",
+        "rationale": "Cached tokens still occupy the window and still degrade recall. Caching changes the price, not the space or the quality.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Move to a model with a larger context window so that the full history fits comfortably and nothing needs to be removed at all.",
+        "rationale": "More space does not choose the content. Context rot, cost and latency all grow with load, so the bigger window amplifies the problem.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000002004002",
+    "task_code": "2.4",
+    "domain": 2,
+    "stem": "An insurer's claims assistant loads its entire policy library into a million-token window for every question. Answers are slower, weaker on detail, and expensive. Which redesign is best?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Keep loading the whole library because it fits, and enable caching so that the repeated load costs less on each request.",
+        "rationale": "Caching lowers the price but the tokens still occupy the window, and context rot and latency from the full load remain.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Cut every policy document to its opening two thousand tokens, so that each request stays small whichever policy is relevant.",
+        "rationale": "Truncation cuts by position, so later sections vanish without any flag. The task's needed information may be lost silently.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Retrieve only the policy sections each question needs and place that curated material above the question in the prompt.",
+        "rationale": "Correct. Retrieval and curation send the smallest set of high-signal tokens, which addresses cost, latency and context rot together.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Switch to a model with a larger context window so that the library and the conversation history both have more headroom.",
+        "rationale": "A bigger window gives space, not selection. The same load would degrade recall and cost as much on the larger window.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000002005001",
+    "task_code": "2.5",
+    "domain": 2,
+    "stem": "A claims API serves 40,000 requests a day. Each request sends a 12,000-token system prompt that opens with a short claim record and request timestamp, followed by unchanging policy rules and examples. Input spend and p95 latency are flagged, and answer quality must not change. What should the architect do?",
+    "type": "single",
+    "difficulty": 2,
+    "options": [
+      {
+        "label": "A",
+        "body": "Move the workload to the smallest model tier so that the cost per token falls for each of the forty thousand daily requests.",
+        "rationale": "Blind downsizing risks quality with no eval evidence, and does nothing about the repeated static prefix.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Place the policy rules and examples first, put the claim record and timestamp last, and enable prompt caching on the static prefix.",
+        "rationale": "Correct. A stable-first prefix lets cached reads cut both cost and time to first token. Quality is untouched because nothing is removed.",
+        "is_correct": true
+      },
+      {
+        "label": "C",
+        "body": "Mark the entire prompt, including the claim record and timestamp, as cacheable so that every token benefits from the cache discount.",
+        "rationale": "The opening timestamp changes on every request, so the prefix never matches and each call pays the write premium and reads nothing.",
+        "is_correct": false
+      },
+      {
+        "label": "D",
+        "body": "Trim the examples and some policy rules to shorten the prompt, accepting a small quality drop in return for the lower input spend.",
+        "rationale": "Trimming trades quality for a saving that caching delivers free, and the requirement says quality must stay the same.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c0a70000-0000-4000-8000-000002005002",
+    "task_code": "2.5",
+    "domain": 2,
+    "stem": "A bank uses Claude in ten features, each with its own pasted copy of a long policy prompt that has drifted apart. Occasionally a customer needs a long card-dispute procedure that most requests never use. Which TWO changes best fit?",
+    "type": "multi",
+    "difficulty": 3,
+    "options": [
+      {
+        "label": "A",
+        "body": "Fine-tune a smaller model on the policy text so that the policy no longer has to be sent with the requests at all.",
+        "rationale": "Fine-tuning is not among the reuse mechanisms here, and it would freeze the policy where a shared library keeps it editable.",
+        "is_correct": false
+      },
+      {
+        "label": "B",
+        "body": "Give each feature its own cache breakpoint on its own copy of the policy, so that every copy is cached independently.",
+        "rationale": "Caching cheaper copies leaves the divergence in place and loses the shared prefix that a common library would create.",
+        "is_correct": false
+      },
+      {
+        "label": "C",
+        "body": "Package the card-dispute procedure as a Skill, so that it costs only a small metadata entry until a customer needs it.",
+        "rationale": "Correct. Skills use progressive disclosure: only metadata is loaded up front, and the procedure is read when the task triggers it.",
+        "is_correct": true
+      },
+      {
+        "label": "D",
+        "body": "Paste the card-dispute procedure into the system prompt of all ten features so that it is always available when needed.",
+        "rationale": "Every request would pay for the procedure whether it is used or not, which is the monolithic-prompt cost that Skills avoid.",
+        "is_correct": false
+      },
+      {
+        "label": "E",
+        "body": "Assemble each feature's prompt from a shared, versioned library, so that one reviewed policy edit reaches all ten features.",
+        "rationale": "Correct. Modular prompts stop copies from diverging, and shared stable sections also form common cacheable prefixes.",
+        "is_correct": true
+      }
+    ]
+  }
+]

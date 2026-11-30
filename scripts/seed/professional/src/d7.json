@@ -1,0 +1,68 @@
+[
+  {
+    "t": "7.1", "k": "single", "diff": 2,
+    "stem": "Four engineers form a new team in a payments monorepo where two other teams already use AI-assisted tooling. They inherited nothing, and each wrote a private description of the codebase, and no two agree. One engineer can publish packages to the internal registry with no review. What should the architect put in place?",
+    "n": 1,
+    "o": [
+      ["Commit shared context and workflows to the repository, enforce the publish limit as a rule, and keep secrets uncommitted.", "Correct. Shared standards are inherited on clone, an enforced rule is a mechanism, and machine-specific values stay out of shared history."],
+      ["Write a shared wiki page describing the codebase, and add a request that nobody publishes to the registry without a review.", "A page depends on each person reproducing it, and a request is guidance, not enforcement. The publishing ability is still there."],
+      ["Merge the four private descriptions into one personal file for each engineer, with a note forbidding unreviewed publishing in each.", "Personal files remain private and divergent, and a written prohibition is guidance rather than an enforced limit."],
+      ["Limit the AI tooling to the most senior engineer, and have the others retype any generated change before committing it.", "Restricting to seniors and retyping changes discard the tool while keeping the risks, and substitute a person for a control."]
+    ]
+  },
+  {
+    "t": "7.1", "k": "single", "diff": 3,
+    "stem": "A supermarket's ordering team has an instruction in a shared file telling Claude never to delete order records. The team lead wants the deletion actually prevented, whatever Claude decides in a session. What should the team do?",
+    "n": 1,
+    "o": [
+      ["Add a permission rule denying deletion in a managed or committed settings layer, where the client enforces it.", "Correct. Settings rules are enforced by the client. If an action must never happen, it needs enforcement, not instruction."],
+      ["Keep the instruction in the shared file and add a line to the onboarding checklist so that every new developer reads it.", "The instruction shapes behaviour but is not a hard enforcement layer, and an onboarding line adds no mechanism."],
+      ["Repeat the prohibition in capital letters in the shared file and again in each developer's personal file for extra weight.", "Repeating guidance in more places is still guidance. Claude can still act against it, and nothing blocks the deletion."],
+      ["Grant deletion rights only to a senior developer's local settings, so that other sessions do not carry the permission.", "Local settings are uncommitted and personal, so this controls nothing for the team and gives no shared enforcement."]
+    ]
+  },
+  {
+    "t": "7.2", "k": "single", "diff": 2,
+    "stem": "A platform team is a quarter into AI-assisted tooling, and the director asks whether it worked. The only figure anyone holds is that 70% of merged changes contained assisted code. Two engineers have unwritten procedures that clearly help: generating migration tests and triaging production logs. What should the architect do?",
+    "n": 1,
+    "o": [
+      ["Set outcome measures with pre-adoption baselines, such as cycle time and defect escapes, and package the procedures as shared workflows.", "Correct. Outcome measures show what changed in the work, and packaged procedures become team capabilities that survive resignations."],
+      ["Report the 70% as the return on the investment, and run a satisfaction survey to show that developers are happy with the tooling.", "Adoption and satisfaction show how much the tooling was used or how it felt, not what changed in the work."],
+      ["Mandate assisted coding for every change, so that the adoption figure rises and the benefit spreads across the whole organisation.", "A mandate raises usage, not results. Evidence should spread the gain, and nothing here measures an outcome."],
+      ["Point the tooling at the most painful work next, such as architecture decisions, since the greatest effort offers the greatest saving.", "Nothing checks an architecture choice cheaply, so automating it creates more output to adjudicate and enlarges the review bottleneck."]
+    ]
+  },
+  {
+    "t": "7.2", "k": "single", "diff": 3,
+    "stem": "A team lets the same AI session that wrote a change review it, and then records the change as reviewed. Defects are escaping to production. Which approach restores review as a quality control?",
+    "n": 1,
+    "o": [
+      ["Review in a fresh context or by a different reviewer, keep a human with merge authority, and let CI be the objective check.", "Correct. An independent reviewer is not swayed by the author's reasoning. Humans decide merges, and CI is a check no explanation overrides."],
+      ["Ask the same session to reread its change carefully against a checklist of common defects before the change is merged.", "The session still holds the assumptions under which it wrote the change, and it will confirm its own reasoning fluently."],
+      ["Let a reviewing agent approve and merge changes automatically whenever it reports finding no gaps in the change under review.", "Machine review adds a signal but should not make the merge decision, and a reviewer that finds no gaps may simply share the author's blind spots."],
+      ["Have the author's session explain its reasoning at length, and approve the change if the explanation sounds coherent and complete.", "A fluent explanation from the same context is persuasive but is not independent evidence that the change is correct."]
+    ]
+  },
+  {
+    "t": "7.3", "k": "single", "diff": 3,
+    "stem": "An internal reporting agent skips its source-verification step on some nightly runs. The effect is internal and every affected report was regenerated without loss. A model version bump and a rewrite of the shared instructions were both deployed this week, and nobody has opened a trace. Asked about a failed run, the agent gives a fluent reason for skipping the step. What should the team do first?",
+    "n": 1,
+    "o": [
+      ["Correlate skip onset with the change history, read failing-run traces, and test the model bump and instruction rewrite separately.", "Correct. Evidence first. The change timeline narrows the search, and testing one variable at a time shows which change caused the skip."],
+      ["Accept the agent's explanation of why it judged the step unnecessary, and tighten the instructions to forbid skipping that step.", "The agent's account is a fluent hypothesis from the same context that produced the behaviour, and editing first changes the system under investigation."],
+      ["Revert the model bump and the instruction rewrite together, and see whether the skipping stops on the next nightly run.", "Reverting both together destroys attribution and loses the failing cases, though there is no ongoing external harm that would justify containment."],
+      ["Add a stronger line to the shared instructions saying that verification must never be skipped, then watch the next few runs.", "Nothing yet implicates the wording, and the edit changes the system before the failure is understood."]
+    ]
+  },
+  {
+    "t": "7.3", "k": "single", "diff": 2,
+    "stem": "A production agent has begun emailing customers wrong refund amounts, and emails keep going out. The team does not yet know the cause. What should the team do first?",
+    "n": 1,
+    "o": [
+      ["Contain it by disabling the refund path or reverting to the last known-good version, keep the traces, then diagnose.", "Correct. An external effect that is still accumulating is contained first, since blast radius decides containment. Diagnosis follows in calm conditions."],
+      ["Read the traces of every failing run first and contain the problem only after the root cause has been confirmed.", "While emails keep going out, delay adds more customers with wrong amounts. Containment is a separate decision driven by ongoing harm."],
+      ["Edit the system prompt to forbid wrong amounts and watch the next batch of emails to see whether the problem has gone.", "Nothing yet implicates the prompt, the edit does nothing to stop the current effect, and it changes the system under investigation."],
+      ["Ask the agent to explain how it arrived at the amounts, and correct its behaviour on the basis of that explanation.", "The agent's account is a hypothesis from the context that produced the behaviour, and harm continues while the team listens to it."]
+    ]
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "t": "4.1", "k": "single", "diff": 2,
+    "stem": "A team launching a contract-extraction service proposes one metric: overall accuracy of at least 90%, measured on requests they spot-check. The sponsor will sign off only on targets that are fixed before launch, re-measurable after every release, and that show where the service fails. What should the architect do?",
+    "n": 1,
+    "o": [
+      ["Define per-field precision and recall on a held-out set, with targets fixed before launch, plus p95 latency and cost per document.", "Correct. Decision-grade metrics have a definition, a repeatable method and a target with baseline, and per-field scores show where it fails."],
+      ["Keep the single 90% accuracy target and add a second round of spot-checks each month so that the figure is confirmed twice.", "One aggregate figure from ad hoc spot-checks cannot be re-measured the same way after each release, and it hides which fields fail."],
+      ["Launch first and define the metrics once real production data exists, so that the targets reflect what the service actually achieves.", "Metrics defined after launch are set to match what the system already does, not the business need. Success criteria come before the build."],
+      ["Use one judge-model score for overall extraction quality as the sole metric, since a single score is simple for the sponsor to read.", "A single judge score is still one aggregate that hides field failures, and it is a proxy. Exact-match checks suit extraction better."]
+    ]
+  },
+  {
+    "t": "4.1", "k": "multi", "diff": 3,
+    "stem": "A university plans a Claude assistant that answers students in a website chat and drafts the weekly newsletter overnight. Which TWO metric choices are decision-grade?",
+    "n": 2,
+    "o": [
+      ["Set latency targets on p95, with time-to-first-token for the chat and total completion time for the overnight newsletter job.", "Correct. Tail percentiles show what slow users experience, and each consumer has its own latency that matters, so the two are measured separately."],
+      ["Measure safety as both the harmful-output rate and over-refusal of legitimate course questions, each with its own target.", "Correct. Refusal correctness is measured in both directions, so that the system cannot look safer by refusing everything."],
+      ["Report mean response time for the chat, because the average represents what a typical student experiences when they ask a question.", "A mean hides the slowest responses, and the students who wait longest are the ones most likely to stop using the service."],
+      ["Score safety by the number of harmful replies alone, since a lower count always means that the assistant has become safer.", "Without an over-refusal metric, the assistant can score well by declining every question, including legitimate ones."],
+      ["Reward longer chat answers as the measure of completeness, since a longer reply nearly always covers more of the question.", "Length is a proxy that, once optimised, stops tracking completeness. The assistant can pad answers without helping students."]
+    ]
+  },
+  {
+    "t": "4.2", "k": "single", "diff": 2,
+    "stem": "A team evaluates a customer-email assistant with 40 hand-written happy-path cases graded by an LLM judge that nobody has calibrated. Production incidents keep recurring. What should change?",
+    "n": 1,
+    "o": [
+      ["Add edge, adversarial and regression cases from the incidents, use code checks where possible, and calibrate the judge.", "Correct. The incidents live in populations that the set never covers, and an uncalibrated judge's scores are not evidence."],
+      ["Write 200 more happy-path cases of the same kind, so that the larger set gives a steadier measurement of the pass rate.", "More cases from the same population confirm the demo more strongly. The incidents occur in cases the set does not contain."],
+      ["Replace the judge with human grading of every case, since people are the most rigorous grader available for any email.", "That wastes human review, which is best used to calibrate the judge and audit ambiguous cases, and it covers fewer cases at higher cost."],
+      ["Swap in a larger model as the judge and keep the 40 cases, since a stronger grader should detect the failures better.", "A stronger judge is still unvalidated against human labels, and it cannot find failures in cases the dataset never includes."]
+    ]
+  },
+  {
+    "t": "4.2", "k": "single", "diff": 3,
+    "stem": "An evaluation shows a 98% pass rate. Later the team finds that 30 of the 100 evaluation cases were also pasted into the system prompt as few-shot examples. What should the team do?",
+    "n": 1,
+    "o": [
+      ["Remove the overlapping cases from the set or the prompt, version the set, and re-score, since those cases only measured recall.", "Correct. A case the model has seen in its prompt is no longer a test. The set must be held out from the prompt, and versioned."],
+      ["Keep the result, since a pass on the same cases proves the examples were effective and the prompt is working as intended.", "A pass on cases that the prompt contains shows recall of the examples, not capability on new inputs."],
+      ["Add another thirty examples to the prompt from the remaining cases so that the pass rate holds across the whole set.", "That would contaminate more of the set and push the pass rate further from what real, unseen inputs would produce."],
+      ["Raise the pass-rate threshold to 99% so that the measurement stays a demanding bar despite the overlapping cases.", "A higher threshold on a contaminated set measures the same recall. The overlap itself has to be removed."]
+    ]
+  },
+  {
+    "t": "4.3", "k": "single", "diff": 2,
+    "stem": "A team wants to migrate a support agent to a newer model version and rewrite the system prompt at the same time. It must be able to say which change caused any shift in behaviour, and no change may reach every user untested. What is the right approach?",
+    "n": 1,
+    "o": [
+      ["Test the model migration alone through a shadow run and a canary, set the new baseline, then test the prompt rewrite separately.", "Correct. One variable at a time gives attribution, and staged exposure collects evidence before every user is affected."],
+      ["Ship both changes together after the offline suite passes, and keep a rollback plan ready in case users report any problems.", "Two variables moved at once give no attribution, and all users meet the untested change. A rollback detects failure only after the fact."],
+      ["Run one combined A/B test of the new model and the new prompt against the old setup, and keep whichever variant scores higher.", "A combined test cannot credit a win or locate a loss, so the next decision rests on an unproven belief."],
+      ["Shadow both changes together on live traffic, then release them to everyone as soon as the combined outputs look acceptable.", "Shadowing together keeps the attribution problem, and releasing on how outputs look is not evidence from real metrics."]
+    ]
+  },
+  {
+    "t": "4.3", "k": "single", "diff": 3,
+    "stem": "A new summarisation prompt scores four points higher than the baseline across 20 hand-picked cases, and the team wants to ship it as the clear winner. What should the architect require first?",
+    "n": 1,
+    "o": [
+      ["A paired-difference comparison with confidence intervals on a power-analysed sample, then an online A/B test with guard metrics.", "Correct. LLM variance makes small samples noisy, so a difference that looks clear needs a proper test, and the live A/B confirms real impact."],
+      ["Nothing further, since a four-point gain across twenty cases is a clear improvement and the new prompt should replace the old one.", "A difference that looks clear on a handful of cases is often within noise, and the offline set approximates production only."],
+      ["Three more runs of the same twenty cases, taking whichever prompt wins most often, so that chance is averaged out of the result.", "Repeating the same small set does not widen coverage, and counting wins is not the same as testing the size of the difference."],
+      ["A comparison of the two prompts' average scores alone, since the mean already summarises everything that matters about the results.", "A bare mean carries no sense of the uncertainty. Standard errors and paired differences are what show whether the gap is real."]
+    ]
+  }
+]

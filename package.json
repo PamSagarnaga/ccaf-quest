@@ -13,7 +13,10 @@
     "gen:types": "supabase gen types typescript --linked > src/lib/database.types.ts",
     "seed": "tsx scripts/seed.ts",
     "qa:questions": "tsx scripts/qa-questions.ts",
-    "test:scenario": "tsx scripts/test-scenario.ts"
+    "test:scenario": "tsx scripts/test-scenario.ts",
+    "seed:pro": "tsx scripts/seed-pro.ts",
+    "qa:pro": "tsx scripts/qa-pro-questions.ts",
+    "build:pro": "tsx scripts/build-pro-questions.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",
